@@ -45,8 +45,9 @@ Branch: shredding-sessions
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/shredding-sessions
 Description: The shredding branch, brought up to date with the sessions branch.
-Also includes: continuous integration, printing the Sugartypes AST to source code,
-database tests, experimental prettier pretty printer for values
+Also includes: continuous integration, parallel builds, database tests,
+experimental printing of Sugartypes AST to source code,
+experimental prettier pretty printer for values
 }}}
 
 {{{
