@@ -32,13 +32,21 @@ master branch now.
 
 
 
-
 {{{
 Branch: shredding
 Owner: James Cheney
 Description: Implementation of the query shredding algorithm from our 
 SIGMOD 2014 paper.  This branch (or more accurately Stefan's fork of it) 
 is up to date with the sessions branch.
+}}}
+
+{{{
+Branch: shredding-sessions
+Owner: Stefan Fehrenbach
+URL: https://github.com/fehrenbach/links/tree/shredding-sessions
+Description: The shredding branch, brought up to date with the sessions branch.
+Also includes: continuous integration, printing the Sugartypes AST to source code,
+database tests, experimental prettier pretty printer for values
 }}}
 
 {{{
@@ -98,3 +106,16 @@ code by Gabriel Radanne, as described in PEPM 2014 paper.
 This was forked pre-Github so merging may be non-straightforward.
 }}}
 
+{{{
+Branch: where
+Owner: Stefan Fehrenbach
+URL: https://github.com/fehrenbach/links/tree/where
+Description: Where-provenance in Links, on top of the shredding-sessions branch
+}}}
+
+{{{
+Branch: lineage
+Owner: Stefan Fehrenbach
+URL: https://github.com/fehrenbach/links/tree/lineage
+Description: Lineage in Links, on top of the shredding-sessions branch
+}}}
