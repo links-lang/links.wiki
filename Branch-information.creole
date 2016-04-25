@@ -98,6 +98,12 @@ Description: Implementation of algebraic effects and handlers.
 }}}
 
 {{{
+Branch: effect-handlers-compilation
+Owner: Daniel Hillerström
+Description: A compiler for server-side Links with effect handlers.
+}}}
+
+{{{
 Branch: query-compilation
 Owner: James Cheney
 Description: 
