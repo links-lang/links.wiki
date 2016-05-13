@@ -4,6 +4,7 @@ This page lists information about active branches in this repository.  Each entr
 
 {{{
 Branch: [name of branch]
+Parent: [name of parent branch, optional]
 Owner: [person responsible for branch]
 Description: [of the branch]
 }}}
@@ -22,6 +23,7 @@ All branches not listed on this page are inactive.
 
 {{{
 Branch: sessions
+Parent: master
 Owner: Sam Lindley, Garrett Morris
 Description: Extending Links with session types and linearity.  
 Many other branches are branches of this so it is effectively the 
@@ -34,6 +36,7 @@ master branch now.
 
 {{{
 Branch: shredding
+Parent: master
 Owner: James Cheney
 Description: Implementation of the query shredding algorithm from our 
 SIGMOD 2014 paper.  This branch (or more accurately Stefan's fork of it) 
@@ -42,6 +45,7 @@ is up to date with the sessions branch.
 
 {{{
 Branch: shredding-sessions
+Parent: shredding
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/shredding-sessions
 Description: The shredding branch, brought up to date with the sessions branch.
@@ -52,12 +56,14 @@ experimental prettier pretty printer for values
 
 {{{
 Branch: errormsg
+Parent: sessions
 Owner: James Cheney (work done by summer intern Xupeng Li)
 Description: Fixes a problem with displaying error messages when Links is in web mode.
 }}}
 
 {{{
 Branch: modules
+Parent: sessions
 Owner: Simon Fowler
 Description: A simple module system
 }}}
@@ -66,6 +72,7 @@ Description: A simple module system
 
 {{{
 Branch: realpages
+Parent: sessions
 Owner: Sam Lindley
 Description: Generating real HTML pages on the server rather than generating 
 JavaScript stubs that construct webpages dynamically on the client.
@@ -73,12 +80,14 @@ JavaScript stubs that construct webpages dynamically on the client.
 
 {{{
 Branch: appserver
+Parent: sessions
 Owner: Garrett Morris
 Description: Standalone Links application server implementation
 }}}
 
 {{{
 Branch: sand
+Parent: master
 Owner: James Cheney
 Description: An implementation by Alex Ulrich of the Pathfinder-based approach to 
 supporting nested queries, grouping and aggregation (query flattening).  Depends
@@ -87,24 +96,28 @@ on the Pathfinder query optimizer, which is not maintained.
 
 {{{
 Branch: prettyprinter
+Parent: sessions
 Owner: Simon Fowler
 Description: Experimentation with prettyprinting?
 }}}
 
 {{{
 Branch: effect-handlers
+Parent: sessions
 Owner: Daniel Hillerström
 Description: Implementation of algebraic effects and handlers.
 }}}
 
 {{{
 Branch: effect-handlers-compilation
+Parent: effect-handlers
 Owner: Daniel Hillerström
 Description: A compiler for server-side Links with effect handlers.
 }}}
 
 {{{
 Branch: query-compilation
+Parent: master
 Owner: James Cheney
 Description: 
 implementation of a "compiler" (translator to OCaml) for Links server 
@@ -115,6 +128,7 @@ This was forked pre-Github so merging may be non-straightforward.
 
 {{{
 Branch: where
+Parent: shredding-sessions
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/where
 Description: Where-provenance in Links, on top of the shredding-sessions branch
@@ -122,6 +136,7 @@ Description: Where-provenance in Links, on top of the shredding-sessions branch
 
 {{{
 Branch: lineage
+Parent: shredding-sessions
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/lineage
 Description: Lineage in Links, on top of the shredding-sessions branch
