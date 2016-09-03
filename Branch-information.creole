@@ -109,10 +109,24 @@ Description: Implementation of algebraic effects and handlers.
 }}}
 
 {{{
+Branch: effect-handlers+sessions
+Parent: sessions
+Owner: Daniel Hillerström
+Description: A merge of effect-handlers and sessions branches.
+}}}
+
+{{{
 Branch: effect-handlers-compilation
 Parent: effect-handlers
 Owner: Daniel Hillerström
-Description: A compiler for server-side Links with effect handlers.
+Description: A compiler for server-side Links with effect handlers. (**WILL BE DELETED SOON**)
+}}}
+
+{{{
+Branch: multicore-compiler
+Parent: effect-handlers-compilation
+Owner: Daniel Hillerström
+Description: A compiler Links with effect handlers with multicore support.
 }}}
 
 {{{
