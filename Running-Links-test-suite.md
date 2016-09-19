@@ -6,5 +6,11 @@ This will run all the tests defined in `*.tests` files inside `tests` directory,
 
     ./test-harness tests/foo.tests
 
-where `foo.tests` is the name of the file with tests you want to run.
+where `foo.tests` is the name of the file with tests you want to run. If you want to skip tests requiring database access run
+
+    ./run_tests no-db
+
+If you want to run only those tests that require database access run
+
+    ./run_tests db-only
 
