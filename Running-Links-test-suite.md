@@ -1,0 +1,11 @@
+# Running Links test suite
+
+To run the Links test suite execute:
+
+    ./run_tests
+
+This will run all the tests defined in `*.tests` files inside `tests` directory, as well as all database tests defined inside `tests/database` directory. If you only want to run some of the tests you can do this by executing
+
+    ./test-harness tests/foo.tests
+
+where `foo.tests` is the name of the file with tests you want to run.
