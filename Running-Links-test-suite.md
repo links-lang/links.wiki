@@ -1,5 +1,3 @@
-# Running Links test suite
-
 To run the Links test suite execute:
 
     ./run_tests
@@ -9,3 +7,4 @@ This will run all the tests defined in `*.tests` files inside `tests` directory,
     ./test-harness tests/foo.tests
 
 where `foo.tests` is the name of the file with tests you want to run.
+
