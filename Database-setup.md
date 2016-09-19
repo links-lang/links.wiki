@@ -8,7 +8,7 @@ To run Links programs that manipulate the database you need to install one of th
    apt-get install postgresql
    ```
 
-   Once you've done that you need to configure the database by creating a new user and creating at least one database for that user. If you want to [run the Links test suite](https://github.com/links-lang/links/wiki/Running-the-test-suite) you should create a database called `links`.
+   Once you've done that you need to configure the database by creating a new user and creating at least one database for that user. If you want to [run the Links test suite](https://github.com/links-lang/links/wiki/Running-the-test-suite) you should create a database called `links`. Refer to [PostgreSQL documentation](https://www.postgresql.org/docs/manuals/) for details.
 
 2. Install OCaml bindings for PostgreSQL. This can be done using OPAM:
 
