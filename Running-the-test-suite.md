@@ -16,4 +16,4 @@ If you want to run only those tests that require database access run
 
 # Setting up the database
 
-To run the tests requiring database access you need to have PostgreSQL database installed in your system. You need to create `links` database and have permissions to access it. Note that on Debian or Ubuntu you might have to slightly modify the `run-tests` script. See https://github.com/links-lang/links/issues/66 for details.
+To run the tests requiring database access you need to have PostgreSQL database installed in your system. You need to create `links` database and have permissions to access it. Note that on Debian or Ubuntu you might have to slightly modify the `run-tests` script. See [issue #66](https://github.com/links-lang/links/issues/66) for details.
