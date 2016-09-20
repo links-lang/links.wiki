@@ -80,4 +80,4 @@ We should strive to eliminate trailing whitespaces from our source code. If you 
 (setq-default indicate-empty-lines t)
 ```
 
-This will highlight trailing whitespaces in red. Whenever you are changing a source file that contains trailing whitespaces please delete at least some of them.
+This will highlight trailing whitespaces. Whenever you are changing a source file that contains trailing whitespaces please delete at least some of them. You can also delete all trailing whitespaces in a file with `M-x delete-trailing-whitespace`.
