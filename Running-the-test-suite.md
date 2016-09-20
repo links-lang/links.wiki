@@ -14,4 +14,4 @@ If you want to run only those tests that require database access run
 
     ./run_tests db-only
 
-To run the tests requiring database access you need to setup PostgreSQL database. Refer to [Database setup](https://github.com/links-lang/links/wiki/Database-setup) for instructions how to compile Links with PostgreSQL support. You also need to create `links` database and have permissions to access it. Note that on Debian or Ubuntu you might have to slightly modify the `run-tests` script. See [issue #66](https://github.com/links-lang/links/issues/66) for details.
+To run the tests requiring database access you need to setup PostgreSQL database. Refer to [Database setup](https://github.com/links-lang/links/wiki/Database-setup) for instructions how to compile Links with PostgreSQL support. You also need to create `links` database and have permissions to access it.
