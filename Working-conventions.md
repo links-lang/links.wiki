@@ -4,6 +4,20 @@ This page outlines various working conventions for developing Links code and giv
 
 Merging git branches and pull requests should be done only using fast-forward merges and not merge commits. This will keep the git history easy to read for humans. Results of `git bisect` will also be much easier to understand.
 
+## Turning off merge commits
+
+To make sure that you don't introduce merge commits into git history turn them off by running:
+
+```
+git config --global merge.ff only
+```
+
+This instructs git to use fast-forward merges only and prevents accidentally creating merge commits. If it is not possible to merge a branch with a fast-forward merge then the merge will be aborted. If you want to create a merge commit you will have to request it explicitly with:
+
+```
+git merge --no-ff
+```
+
 ## Merging github pull requests to avoid merge commits
 
 Say that somebody created a pull request called `foo`. Assuming you are on the up-to-date `sessions` branch you can merge the pull request from the command line by running the following commands:
@@ -13,7 +27,7 @@ git fetch origin                # grab the pull request from origin repository
 git checkout -b foo origin/foo  # create a local branch for the pull request
 git rebase sessions             # rebase pull request on top of latest changes
 git checkout sessions           # switch to sessions branch
-git merge --ff-only foo         # merge pull request into sessions
+git merge foo                   # merge pull request into sessions
 git push                        # push changes to the public repo
 ```
 
@@ -26,7 +40,7 @@ git push origin sessions
 Two crucial parts in the above procedure are:
 
   * using `rebase` in step (3). This ensures that changes in the pull request are applied on top of the latest code in the repository. Note that if the pull request branch is already rebased on top of latest changes in the repository this will be a no-op.
-  * using `--ff-only` when merging in step (5). This ensures that no merge commit is created. If it is not possible to merge the branch with a fast-forward merge then the merge will be aborted. Note that git by default will use fast-forward merging whenever possible - it will be possible in this scenario since we have done a rebase - and `--ff-only` flag acts only as a safeguard. In general, this flag is generally useful to ensure that no merge commits are being created by accident.
+  * using fast-forward merging in step (5) - assuming you've configured git to use fast-forward merges only, as described above. If you have not configured git to only use fast-forward merges then it is recommended that you use `--ff-only` flag as a safeguard. Note that git by default will use fast-forward merging whenever possible and it will be possible in this scenario since we have done a rebase in step (3).
 
 ## Merging your own branches to avoid merge conflicts
 
@@ -36,7 +50,7 @@ This is essentially the same as merging pull requests. The only difference being
 git checkout bar          # create a local branch for the pull request
 git rebase sessions       # rebase pull request on top of latest changes
 git checkout sessions     # switch to sessions branch
-git merge --ff-only bar   # merge pull request into sessions
+git merge bar             # merge pull request into sessions
 git push                  # push changes to the public repo
 ```
 
