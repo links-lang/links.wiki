@@ -18,7 +18,13 @@ To run Links programs that manipulate the database you need to install one of th
 
    Note that these bindings require some extra development libraries installed on your system. OPAM will guide you in case these are missing.
 
-3. Define `POSTGRESQL_LIBDIR` environment variable to point to the installation director of PostgreSQL OCaml bindings. If you used OPAM this will by default be in `~/.opam/SWITCH_VERSION/lib/postgresql`, where `SWITCH_VERSION` is the version of the switch you are currently using. You can define this variable on the command line and run `make` like this:
+3. Define `POSTGRESQL_LIBDIR` environment variable to point to the installation director of PostgreSQL OCaml bindings. The easiest way to locate the installation directory is to use `ocamlfind`. You can define `POSTGRESQL_LIBDIR` variable on the command line and run `make` like this:
+
+   ```
+   POSTGRESQL_LIBDIR=`ocamlfind query postgresql` make
+   ```
+
+   If for some reason `ocamlfind` does not work for you then you have to provide the installation path explicitly. If you used OPAM then `postgresql` should be installed in `~/.opam/SWITCH_VERSION/lib/postgresql`, where `SWITCH_VERSION` is the version of the switch you are currently using:
 
    ```
    POSTGRESQL_LIBDIR=$HOME/.opam/4.03.0/lib/postgresql make
