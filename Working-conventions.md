@@ -68,3 +68,16 @@ This fetches the latest changes on the remote branch, merges them into the local
 ## Dealing efficiently with rebase conflicts
 
 If you are working on a large feature branch that you are often rebasing against latest changes you might find yourself resolving same merge conflicts over and over. Git has a hidden feature called `rerere` to help in such scenarios. See [here](https://git-scm.com/blog/2010/03/08/rerere.html) for detailed explanation and instructions.
+
+# Code conventions
+
+## Trailing whitespace
+
+We should strive to eliminate trailing whitespaces from our source code. If you are using Emacs add these two lines to your `.emacs` configuration file:
+
+```
+(setq-default show-trailing-whitespace t)
+(setq-default indicate-empty-lines t)
+```
+
+This will highlight trailing whitespaces in red. Whenever you are changing a source file that contains trailing whitespaces please delete at least some of them.
