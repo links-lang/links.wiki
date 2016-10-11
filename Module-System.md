@@ -4,7 +4,7 @@ The `modules` branch contains an implementation of a basic(-ish) module system f
 
 Main features:
 * In-file modules
-* Mutli-file modules
+* Multi-file modules
 * Partially- and fully-qualified name resolution
 
 ## Command line arguments
