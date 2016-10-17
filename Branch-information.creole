@@ -48,12 +48,12 @@ make it the master branch.
 
 
 === Test candidates ===
-
 {{{
-Branch: errormsg
+Branch: js-expected-broken-tests
 Parent: sessions
-Owner: James Cheney (work done by summer intern Xupeng Li)
-Description: Fixes a problem with displaying error messages when Links is in web mode.
+Owner: Janek Stolarek
+Description: Fixes the test framework so that we can say that some tests
+are "expected" not to pass (because of known bugs).
 }}}
 
 {{{
@@ -72,6 +72,13 @@ Description: A simple module system
 }}}
 
 === Experimental ===
+
+{{{
+Branch: errormsg
+Parent: sessions
+Owner: James Cheney (work done by summer intern Xupeng Li)
+Description: Fixes a problem with displaying error messages when Links is in web mode.
+}}}
 
 {{{
 Branch: appserver
