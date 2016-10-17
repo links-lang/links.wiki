@@ -15,20 +15,37 @@ They are grouped as follows:
 * "Test candidates" means that the branch implements a useful feature and considered mature enough to be tested by others to determine whether it is a candidate for merging into the main branch
 * "Integration candidates" means that the branch has been tested and is being integrated into the main branch
 
-All branches not listed on this page are inactive.
+A branch should move from "Experimental" to "Test candidate" when work has stopped on it and its owners believe there is something that should be merged into the main branch.  When this happens, the owner should: 
+* document and create tests for the new functionality 
+* announce the branch as being ready for testing (using issue tracker or mailing list)
+* encourage/browbeat others into actually trying out the features, discussing, and resolving any design issues.  
+
+A branch should move from "Test candidate" to "Integration candidate" when there is evidence that the new features are useful to and have been used successfully by others.  When this happens, the owner should:
+* make sure the branch is up to date with respect to the default branch 
+* create a pull request against the default branch
+* announce the branch as being a candidate for integration, with a target date (suggested ~ 1 week in the future)
+* Discussion should focus on integration issues (i.e. making sure the branch plays nicely with existing code and does not break existing tests); any design issues uncovered at this stage should result in reversion to "test candidate".  
+* For bonus points, the owner could nominate one or more code reviewers to read/critique the PR
+* If there are no remaining objections by the due date the PR is merged.
+
+The [[Working conventions]] wiki page should be consulted for advice on using git so as to maintain clean history.  New branches created after October 2016 should follow these conventions; branches created before then should follow the conventions if possible, but if this is not feasible can revert to the default git/github behavior.
+
+This page focuses on "research project" branches, which tend to be long-lived.  Short-lived "feature" or "fix" branches should be merged regularly using pull requests, as in usual Git development.
 
 == Active Branches ==
-
-=== Integration candidates ===
 
 {{{
 Branch: sessions
 Parent: master
 Owner: Sam Lindley, Garrett Morris
 Description: Extending Links with session types and linearity.  
-Many other branches are branches of this so it is effectively the 
-master branch now.
+This is the default branch now; it would probably make sense to 
+make it the master branch.
 }}}
+
+=== Integration candidates ===
+
+
 
 === Test candidates ===
 
@@ -40,6 +57,14 @@ Description: Fixes a problem with displaying error messages when Links is in web
 }}}
 
 {{{
+Branch: realpages
+Parent: sessions
+Owner: Sam Lindley
+Description: Generating real HTML pages on the server rather than generating 
+JavaScript stubs that construct webpages dynamically on the client.
+}}}
+
+{{{
 Branch: modules
 Parent: sessions
 Owner: Simon Fowler
@@ -47,14 +72,6 @@ Description: A simple module system
 }}}
 
 === Experimental ===
-
-{{{
-Branch: realpages
-Parent: sessions
-Owner: Sam Lindley
-Description: Generating real HTML pages on the server rather than generating 
-JavaScript stubs that construct webpages dynamically on the client.
-}}}
 
 {{{
 Branch: appserver
@@ -111,7 +128,7 @@ This was forked pre-Github so merging may be non-straightforward.
 
 {{{
 Branch: where
-Parent: shredding-sessions
+Parent: sessions
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/where
 Description: Where-provenance in Links
@@ -119,7 +136,7 @@ Description: Where-provenance in Links
 
 {{{
 Branch: lineage
-Parent: shredding-sessions
+Parent: sessions
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/lineage
 Description: Lineage in Links
