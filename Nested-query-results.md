@@ -30,6 +30,8 @@ If the first option is not enabled, Links's typechecker will complain if you try
 
 ## Limitations ##
 
+Shredding is currently only known to be supported by _PostgreSQL_.  It should work with other databases that support SQL:1999 (e.g. MonetDB) but this hasn't been tested.
+
 Links supports some simple forms of aggregation (e.g. SQL's `count`), limiting (e.g. SQL's `limit N`) and sorting (e.g. `order by`).  The interactions between nested query results and these features are not well understood, so for programs that rely on these features, shredding may not be used.  This is a possible area for future work.
 
 It might be a good idea to allow the programmer to choose whether to use shredding or not, e.g. with different variants of the `query` keyword, rather than using the `shredding` option to globally change the behavior.
