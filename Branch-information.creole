@@ -1,6 +1,8 @@
 == Overview ==
 
-This page lists information about active branches in this repository.  Each entry is in the following form:
+This page lists information about active "research project"  branches in this repository.  Links is a research platform and there are many long-running branches that correspond to different research efforts.  This leads to a somewhat different branch/develop/merge cycle than in standard software development: some branches may eventually be merged but only after a long time (e.g. years); others may not ever be merged but might need to be kept in sync with the default branch over time as part of a research project; still others may contain useful work done in the past that should be preserved.
+
+Each entry has the following form:
 
 {{{
 Branch: [name of branch]
@@ -24,9 +26,10 @@ A branch should move from "Test candidate" to "Integration candidate" when there
 * make sure the branch is up to date with respect to the default branch 
 * create a pull request against the default branch
 * announce the branch as being a candidate for integration, with a target date (suggested ~ 1 week in the future)
-* Discussion should focus on integration issues (i.e. making sure the branch plays nicely with existing code and does not break existing tests); any design issues uncovered at this stage should result in reversion to "test candidate".  
+* Discussion should focus on integration issues (i.e. making sure the branch plays nicely with existing code and does not break existing tests, or ensuring that any changes to standard behavior can be reconciled with other research branches)
 * For bonus points, the owner could nominate one or more code reviewers to read/critique the PR
 * If there are no remaining objections by the due date the PR is merged.
+* If discussion has not converged, owner decides whether to extend the discussion period (e.g. to resolve integration issues) or revert to "test candidate" (e.g. to resolve emergent design issues).
 
 The [[Working conventions]] wiki page should be consulted for advice on using git so as to maintain clean history.  New branches created after October 2016 should follow these conventions; branches created before then should follow the conventions if possible, but if this is not feasible can revert to the default git/github behavior.
 
@@ -48,6 +51,7 @@ make it the master branch.
 
 
 === Test candidates ===
+
 {{{
 Branch: js-expected-broken-tests
 Parent: sessions
