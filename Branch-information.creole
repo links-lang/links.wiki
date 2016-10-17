@@ -32,28 +32,6 @@ master branch now.
 
 === Test candidates ===
 
-
-
-{{{
-Branch: shredding
-Parent: master
-Owner: James Cheney
-Description: Implementation of the query shredding algorithm from our 
-SIGMOD 2014 paper.  This branch (or more accurately Stefan's fork of it) 
-is up to date with the sessions branch.
-}}}
-
-{{{
-Branch: shredding-sessions
-Parent: shredding
-Owner: Stefan Fehrenbach
-URL: https://github.com/fehrenbach/links/tree/shredding-sessions
-Description: The shredding branch, brought up to date with the sessions branch.
-Also includes: continuous integration, parallel builds, database tests,
-experimental printing of Sugartypes AST to source code,
-experimental prettier pretty printer for values
-}}}
-
 {{{
 Branch: errormsg
 Parent: sessions
@@ -83,15 +61,6 @@ Branch: appserver
 Parent: sessions
 Owner: Garrett Morris
 Description: Standalone Links application server implementation
-}}}
-
-{{{
-Branch: sand
-Parent: master
-Owner: James Cheney
-Description: An implementation by Alex Ulrich of the Pathfinder-based approach to 
-supporting nested queries, grouping and aggregation (query flattening).  Depends
-on the Pathfinder query optimizer, which is not maintained.
 }}}
 
 {{{
@@ -145,7 +114,7 @@ Branch: where
 Parent: shredding-sessions
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/where
-Description: Where-provenance in Links, on top of the shredding-sessions branch
+Description: Where-provenance in Links
 }}}
 
 {{{
@@ -153,5 +122,5 @@ Branch: lineage
 Parent: shredding-sessions
 Owner: Stefan Fehrenbach
 URL: https://github.com/fehrenbach/links/tree/lineage
-Description: Lineage in Links, on top of the shredding-sessions branch
+Description: Lineage in Links
 }}}
