@@ -61,18 +61,18 @@ are "expected" not to pass (because of known bugs).
 }}}
 
 {{{
+Branch: modules
+Parent: sessions
+Owner: Simon Fowler
+Description: A simple module system
+}}}
+
+{{{
 Branch: realpages
 Parent: sessions
 Owner: Sam Lindley
 Description: Generating real HTML pages on the server rather than generating 
 JavaScript stubs that construct webpages dynamically on the client.
-}}}
-
-{{{
-Branch: modules
-Parent: sessions
-Owner: Simon Fowler
-Description: A simple module system
 }}}
 
 === Experimental ===
@@ -89,13 +89,6 @@ Branch: appserver
 Parent: sessions
 Owner: Garrett Morris
 Description: Standalone Links application server implementation
-}}}
-
-{{{
-Branch: prettyprinter
-Parent: sessions
-Owner: Simon Fowler
-Description: Experimentation with prettyprinting?
 }}}
 
 {{{
@@ -124,6 +117,13 @@ Branch: multicore-compiler
 Parent: effect-handlers-compilation
 Owner: Daniel Hillerström
 Description: A compiler Links with effect handlers with multicore support.
+}}}
+
+{{{
+Branch: prettyprinter
+Parent: sessions
+Owner: Simon Fowler
+Description: Experimentation with prettyprinting?
 }}}
 
 {{{
