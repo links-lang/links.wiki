@@ -113,6 +113,13 @@ Description: A compiler for server-side Links with effect handlers. (**WILL BE D
 }}}
 
 {{{
+Branch: js-T62-oasis-build-system
+Parent: sessions
+Owner: Janek Stolarek
+Description: Experimental replacement of OCamlMake-based build system with a Oasis build system. See #62 (original ticket) and #78 (pull request) for more discussion.
+}}}
+
+{{{
 Branch: multicore-compiler
 Parent: effect-handlers-compilation
 Owner: Daniel Hillerström
