@@ -64,3 +64,4 @@ The pipeline afterwards is unaffected.
 * Optimisations
 * Better integration with prelude loading. Ideally the prelude would be handled as part of the module system as opposed to a special case.
 * Caching of imported modules (which is unsupported at present)
+* Partially-qualified external imports (currently, external imports need to be fully-qualified)
