@@ -48,32 +48,15 @@ make it the master branch.
 
 === Integration candidates ===
 
-
+{{{
+Branch: appserver2
+Parent: sessions
+Owner: Garrett Morris
+Description: Standalone Links application server implementation
+}}}
 
 === Test candidates ===
 
-{{{
-Branch: js-expected-broken-tests
-Parent: sessions
-Owner: Janek Stolarek
-Description: Fixes the test framework so that we can say that some tests
-are "expected" not to pass (because of known bugs).
-}}}
-
-{{{
-Branch: modules
-Parent: sessions
-Owner: Simon Fowler
-Description: A simple module system
-}}}
-
-{{{
-Branch: realpages
-Parent: sessions
-Owner: Sam Lindley
-Description: Generating real HTML pages on the server rather than generating 
-JavaScript stubs that construct webpages dynamically on the client.
-}}}
 
 === Experimental ===
 
@@ -84,12 +67,7 @@ Owner: James Cheney (work done by summer intern Xupeng Li)
 Description: Fixes a problem with displaying error messages when Links is in web mode.
 }}}
 
-{{{
-Branch: appserver
-Parent: sessions
-Owner: Garrett Morris
-Description: Standalone Links application server implementation
-}}}
+
 
 {{{
 Branch: effect-handlers
@@ -124,13 +102,6 @@ Branch: multicore-compiler
 Parent: effect-handlers-compilation
 Owner: Daniel Hillerström
 Description: A compiler Links with effect handlers with multicore support.
-}}}
-
-{{{
-Branch: prettyprinter
-Parent: sessions
-Owner: Simon Fowler
-Description: Experimentation with prettyprinting?
 }}}
 
 {{{
