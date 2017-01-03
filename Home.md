@@ -8,6 +8,7 @@ This wiki contains some information about development and some documentation of 
 * [[Module System]] describes the module system currently under development in the modules branch.
 * [[Nested query results]] describes Links's support for queries that produce nested results. 
 * [[Realpages]] describes how Links now generates all web pages on the server even if they contain contain code that must be run on the client.
+* [[AppServer]] describes Links's in-process web server.
 
 ## Development resources
 
