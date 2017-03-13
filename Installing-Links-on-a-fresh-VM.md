@@ -15,7 +15,7 @@ The following instructions explain how to install Links in a freshly installed U
     $ eval `opam config env`
     $ opam install -y postgresql links
     ```
-Again, if using Vagrant then one can automate this by placing the commands in a script "setup.sh" and configuring the Vagrantfile.
+Again, if using Vagrant then one can automate this by placing the commands in a script "setup.sh" and configuring the Vagrantfile.  (This will take several minutes.)
 
 4.  To test that Links is working correctly, do the following (starting from home directory):
     ```
