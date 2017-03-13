@@ -8,11 +8,13 @@ The following instructions explain how to install Links in a freshly installed U
 2.  Set up IP forwarding for the VM from an appropriate host port (such as 8081) to Links's default port 8080 within the guest VM.  Again, one can do this manually using VirtualBox or by adding an appropriate line of configuration to the Vagrantfile.
 
 3.  Within the VM, execute the following commands: 
+    ```
     $ sudo apt install -y m4 postgresql libpq-dev opam
     $ opam init -a
     $ opam switch 4.04.0
     $ eval `opam config env`
     $ opam install -y postgresql links
+    ```
 Again, if using Vagrant then one can automate this by placing the commands in a script "setup.sh" and configuring the Vagrantfile.
 
 4.  To test that Links is working correctly, do the following (starting from home directory):
