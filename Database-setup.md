@@ -22,39 +22,39 @@ The following instructions assume you are installing PostgreSQL, but
 
 4.  Once Links is compiled with database support, the database needs to be configured appropriately with an appropriate username and tables.  We will illustrate this assuming Links is running on the same machine as a PostgreSQL database, which is running at the default port 5432.  First we create a user named `links` on the database.  To do this, start the  the Postgres client as an administrator (user `postgres`) and run the command:
 
-  ```
-  CREATE TABLE links;
-  ```
+   ```
+   CREATE TABLE links;
+   ```
 
-5.  Next exit the Postgres client and re-start it connecting to database `links`, and create some tables, for example:
+5. Next exit the Postgres client and re-start it connecting to database `links`, and create some tables, for example:
 
-  ```
-  CREATE TABLE factorials (
-    i integer,
-    f bigint
-  );
-  ```
+   ```
+   CREATE TABLE factorials (
+     i integer,
+     f bigint
+   );
+   ```
 
-6.  Now create a configuration file called `config` and add the following lines to it:
+6. Now create a configuration file called `config` and add the following lines to it:
 
-  ```
-  database_driver=postgresql
-  database_args=localhost:5432:<username>:links
-  ```
+   ```
+   database_driver=postgresql
+   database_args=localhost:5432:<username>:links
+   ```
 
-  where `<username>` is the username of an account with access to the database `links`.  Alternatively this can be left blank and the current username will be assumed.
+   where `<username>` is the username of an account with access to the database `links`.  Alternatively this can be left blank and the current username will be assumed.
 
-7.  Finally, start Links using the command line option `--config=config` where the parameter value should be the filename of the configuration file.
+7. Finally, start Links using the command line option `--config=config` where the parameter value should be the filename of the configuration file.
 
-  ```
-  linx --config=config
-  ```
+   ```
+   linx --config=config
+   ```
 
-  It should then be possible to access the database from query expressions in Links.  You can test this by declaring the factorials table inside Links and then inserting some data into the `factorials` table and then querying it as follows:
+   It should then be possible to access the database from query expressions in Links.  You can test this by declaring the factorials table inside Links and then inserting some data into the `factorials` table and then querying it as follows:
 
-  ```
-  var db = database "links";
-  var factorials = table "factorials" with (i : Int, f : Int) from db;
-  insert factorials  values (f, i) [(f=1, i=1)];
-  query {for (x <-- factorials) [x])};
-  ```
+   ```
+   var db = database "links";
+   var factorials = table "factorials" with (i : Int, f : Int) from db;
+   insert factorials  values (f, i) [(f=1, i=1)];
+   query {for (x <-- factorials) [x])};
+   ```
