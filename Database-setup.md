@@ -20,18 +20,26 @@ The following instructions assume you are installing PostgreSQL, but
 
 3. The Links Makefile automatically detects whether the postgresql (or other database) package is installed, and if so compiles in support for the corresponding database driver(s).  If you have already installed Links by building from source, you will need to re-build and re-install it.  If you have installed Links using OPAM, installing the `postgresql` (or other) OPAM module should automatically trigger recompilation of Links.  If this does not happen, you can force Links to be reinstalled using `opam reinstall links`, or, if all else fails, `opam remove links` followed by `opam install links`.
 
-4.  Once Links is compiled with database support, the database needs to be configured appropriately with an appropriate username and tables.  We will illustrate this assuming Links is running on the same machine as a PostgreSQL database, which is running at the default port 5432.  First we create a user named `links` on the database.  To do this, start the  the Postgres client as an administrator (user `postgres`) and run the command:
+4. Once Links is compiled with database support, the database needs to be configured appropriately with an appropriate username and tables.  We will illustrate this assuming Links is running on the same machine as a PostgreSQL database, which is running at the default port 5432.  First we create a user named `links` on the database.  To do this, using the credentials of the  `postgres` user (which you should remember from when you configured Postgres), run the command:
 
    ```
-   CREATE TABLE links;
+   psql -c "CREATE DATABASE links;"
    ```
 
-5. Next exit the Postgres client and re-start it connecting to database `links`, and create some tables, for example:
+   Also, create a user account in the database whose name is the same as the name of the user account that will run Links programs, for example:
+
+   ```
+   psql -c "CREATE USER <username> WITH ENCRYPTED PASSWORD '<password>';"
+   ```
+
+   where <username> is the name of the user account that will be running Links programs, and `<password>` is a sensible password (not the same as the password for the ubuntu account!).
+
+5. Next exit the Postgres client and re-start it connecting to database `links` as user `<username>` (with the password chosen above), and create some tables, for example:
 
    ```
    CREATE TABLE factorials (
-     i integer,
-     f bigint
+     i INTEGER,
+     f BIGINT
    );
    ```
 
@@ -39,10 +47,10 @@ The following instructions assume you are installing PostgreSQL, but
 
    ```
    database_driver=postgresql
-   database_args=localhost:5432:<username>:links
+   database_args=localhost:5432:<username>:<password>
    ```
 
-   where `<username>` is the username of an account with access to the database `links`.  Alternatively this can be left blank and the current username will be assumed.
+   where `<username>` is the username of an account with access to the database `links`, and `<password>` is the database password associated with that user. 
 
 7. Finally, start Links using the command line option `--config=config` where the parameter value should be the filename of the configuration file.
 
@@ -56,5 +64,11 @@ The following instructions assume you are installing PostgreSQL, but
    var db = database "links";
    var factorials = table "factorials" with (i : Int, f : Int) from db;
    insert factorials  values (f, i) [(f=1, i=1)];
-   query {for (x <-- factorials) [x])};
+   query {for (x <-- factorials) [x]};
+   ```
+
+   If the database is correctly configured then all four of these commands should succeed and the result of the last one should look like this:
+
+   ```
+   [(f=1,i=1)] : [(f:Int,i:Int)]
    ```
