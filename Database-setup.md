@@ -1,6 +1,6 @@
 To run Links programs that manipulate the database you need to install one of the following database engines on your system: MySQL, PostgreSQL, or SQLite3. Once you have done that you need to compile Links with at least one of these database backends enabled.
 
-The following instructions assume you are installing PostgreSQL, but 
+The following instructions assume you are installing PostgreSQL, but a similar approach should work using other databases.
 
 1. Install the `postgresql` package (or `mysql` or `sqlite3` as required) using your package manager, along with any necessary development libraries, e.g. on Debian or Ubuntu this will be something like:
 
@@ -37,7 +37,7 @@ The following instructions assume you are installing PostgreSQL, but
    Finally, to make sure that `<username>` has access to the newly created `links` database, do the following:
 
    ```
-   psql -c "GRANT ALL ON DATBASE links TO <username>"
+   psql -c "GRANT ALL ON DATABASE links TO <username>"
    ```
 
 5. Next exit the Postgres client and re-start it connecting to database `links` as user `<username>` (with the password chosen above), and create some tables, for example:
