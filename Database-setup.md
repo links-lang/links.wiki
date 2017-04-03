@@ -34,6 +34,12 @@ The following instructions assume you are installing PostgreSQL, but
 
    where <username> is the name of the user account that will be running Links programs, and `<password>` is a sensible password (not the same as the password for the ubuntu account!).
 
+   Finally, to make sure that `<username>` has access to the newly created `links` database, do the following:
+
+   ```
+   psql -c "GRANT ALL ON DATBASE links TO <username>"
+   ```
+
 5. Next exit the Postgres client and re-start it connecting to database `links` as user `<username>` (with the password chosen above), and create some tables, for example:
 
    ```
