@@ -2,13 +2,13 @@
 
 This page describes Links's current in-process web server model.  It is intended to simplify initial setup requirements, and to provide more options for persistent server-side behavior.
 
-## Basics
+## Basics
 
 The Links web server is a wrapper of [Cohttp](http://mirage.github.io/cohttp/), a light-weight Ocaml web server, adapted to the needs of Links web apps.  It maintains a mapping of URLs to Links functions, called the routing table, and executes those functions upon receiving web requests.
 
 It adds two new primitive server-side functions:
 
-* ```addRoute(uri, fun)``` adds a new entry to the routing table.  If ```uri``` ends in a forward slash character, it is interpreted as a directory entry, and handles all URIs beginning with that directory.  Otherwise, it must be matched exactly.  All URIs are treated as absolute, regardless of whether there is an initial slash.  The function ```fun``` should be of type ```String -> Page```, where the argument provides the actual URI.  Other details of the web request (query parameters, cookies, &c.) are accessed via global variables, as in other Links web apps.  Note that the routing table is dynamic, and that later entries are checked before earlier entries.
+* ```addRoute(uri, fun)``` adds a new entry to the routing table.  If ```uri``` ends in a forward slash character, it is interpreted as a directory entry, and handles all URIs beginning with that directory.  Otherwise, it must be matched exactly.  All URIs are treated as absolute, regardless of whether there is an initial slash.  The function ```fun``` should be of type ```String -> Page```, where the argument provides the actual URI.  Other details of the web request (query parameters, cookies, &c.) are accessed via global variables, as in other Links web apps.  Note that the routing table is dynamic, and that requests will be handled by the most specific installed handler.  
 * ```servePages()``` begins accepting web requests and routing them according to the routing table; it does not return.  As the routing table is dynamic, calling ```addRoute(uri, fun)``` after calling ```servePages()``` will add routes to the web server.  Calling ```servePages()``` after ```servePages()``` has already been called in unsupported.
 
 Otherwise, the web server makes no changes to Links execution model; programs using the web server APIs can be executed like any other server-side Links programs.
