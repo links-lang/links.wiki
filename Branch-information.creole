@@ -38,25 +38,14 @@ This page focuses on "research project" branches, which tend to be long-lived.  
 == Active Branches ==
 
 {{{
-Branch: sessions
-Parent: master
+Branch: master
 Owner: Sam Lindley, Garrett Morris
-Description: Extending Links with session types and linearity.  
-This is the default branch now; it would probably make sense to 
-make it the master branch.
+Description: The main Links branch.
 }}}
 
 === Integration candidates ===
 
-{{{
-Branch: appserver2
-Parent: sessions
-Owner: Garrett Morris
-Description: Standalone Links application server implementation
-}}}
-
 === Test candidates ===
-
 
 === Experimental ===
 
