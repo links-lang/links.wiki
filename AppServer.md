@@ -13,6 +13,17 @@ It adds two new primitive server-side functions:
 
 Otherwise, the web server makes no changes to Links execution model; programs using the web server APIs can be executed like any other server-side Links programs.
 
+## Shortcuts
+
+The prelude contains two functions that wrap common case uses of the `addRoute` and `servePages` functions:
+
+```
+sig serveThis : (() ~> Page) ~> ()
+
+sig serveThese : ([(String,() ~> Page)]) ~> ()
+```
+The first takes a function from unit to page, adds it as the default route handler, and starts the server.  The second takes a list of pairs of strings (prefixes) and page handlers, installs all of them, and starts the server.   In both cases, the page handlers ignore the inputs.
+
 ## Configuration Settings
 
 The in-process app server adds two new configuration settings, exposing Cohttp options.
