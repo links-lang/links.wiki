@@ -13,7 +13,7 @@ It adds two new primitive server-side functions:
 
 Otherwise, the web server makes no changes to Links execution model; programs using the web server APIs can be executed like any other server-side Links programs.
 
-## Shortcuts
+## Shortcuts (as of Links v0.7)
 
 The prelude contains two functions that wrap common case uses of the `addRoute` and `servePages` functions:
 
