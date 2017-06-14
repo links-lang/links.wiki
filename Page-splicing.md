@@ -2,7 +2,7 @@ When writing larger applications it may become necessary for readability and reu
 
 The page-splicing quasis `{| p |}` allow it to compose a page from other pages. 
 
-Using this, it is e.g. possible to built templates that can be extended or snippets that can be included.
+Using this, it is e.g. possible to build templates that can be extended or snippets that can be included in other pages.
 
 ## Extension
 
