@@ -1,8 +1,10 @@
 When writing larger applications it may become necessary for readability and reusability to split XML/page code into smaller parts and compose pages from these.
 
-The page-splicing quasis `{| p |}` allow it to compose a page from other pages. 
+XML code can be spliced into a page using ordinary braces `{...}`.  However, certain features (such as formlet rendering) cannot be used in XML fragments but instead can only be used in pages.
 
-Using this, it is e.g. possible to build templates that can be extended or snippets that can be included in other pages.
+The page-splicing quasis `{| p |}` allow it to compose a page from other pages.
+
+Using this, it is e.g. possible to build templates that can be extended or snippets that can be included in other pages, where the included pages make use of formlets.
 
 ## Extension
 
