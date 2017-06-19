@@ -1,6 +1,6 @@
 To run Links programs that manipulate the database you need to install one of the following database engines on your system: MySQL, PostgreSQL, or SQLite3. Once you have done that you need to compile Links with at least one of these database backends enabled.
 
-The following instructions assume you are installing PostgreSQL, but a similar approach should work using other databases.
+The following instructions assume you are installing PostgreSQL and running inside a VM with username `ubuntu` (as described here), but a similar approach should work using other databases.
 
 1. Install the `postgresql` package (or `mysql` or `sqlite3` as required) using your package manager, along with any necessary development libraries, e.g. on Debian or Ubuntu this will be something like:
 
@@ -32,7 +32,9 @@ The following instructions assume you are installing PostgreSQL, but a similar a
    psql -c "CREATE USER <username> WITH ENCRYPTED PASSWORD '<password>';"
    ```
 
-   where <username> is the name of the user account that will be running Links programs, and `<password>` is a sensible password (not the same as the password for the ubuntu account!).
+   where <username> is the name of the user account that will be running Links programs, and `<password>` is a sensible password (not the same as the password for the operating system's account!).  
+
+   For example, if doing this inside a VM with username `ubuntu`, you could put `ubuntu` for `<username>` and some password, say `12345678` for the password.  If you choose a different username than that of the OS account, you may need to configure Postgres to allow password connections; if you do this, you should also choose a strong password (which you should probably do anyway!)
 
    Finally, to make sure that `<username>` has access to the newly created `links` database, do the following:
 
@@ -40,13 +42,25 @@ The following instructions assume you are installing PostgreSQL, but a similar a
    psql -c "GRANT ALL ON DATABASE links TO <username>"
    ```
 
-5. Next exit the Postgres client and re-start it connecting to database `links` as user `<username>` (with the password chosen above), and create some tables, for example:
+5. Next exit the Postgres client and re-start it connecting to database `links` as user `<username>` (with the password chosen above), as follows:
 
    ```
-   CREATE TABLE factorials (
+   psql -d links -u <username>
+   ```
+
+   and create some tables, for example:
+
+   ```
+   CREATE TABLE test (
      i INTEGER,
-     f BIGINT
+     s TEXT
    );
+   ```
+
+   You can also do this entirely from the command line as follows:
+
+   ```
+   psql -d links -c "CREATE TABLE test (i INTEGER, s TEXT);"
    ```
 
 6. Now create a configuration file called `config` and add the following lines to it:
@@ -56,7 +70,7 @@ The following instructions assume you are installing PostgreSQL, but a similar a
    database_args=localhost:5432:<username>:<password>
    ```
 
-   where `<username>` is the username of an account with access to the database `links`, and `<password>` is the database password associated with that user. 
+   where `<username>` is the username used above, account with access to the database `links`, and `<password>` is the database password associated with that user (as set above). 
 
 7. Finally, start Links using the command line option `--config=config` where the parameter value should be the filename of the configuration file.
 
@@ -68,13 +82,13 @@ The following instructions assume you are installing PostgreSQL, but a similar a
 
    ```
    var db = database "links";
-   var factorials = table "factorials" with (i : Int, f : Int) from db;
-   insert factorials  values (f, i) [(f=1, i=1)];
-   query {for (x <-- factorials) [x]};
+   var test = table "test" with (i : Int, s : String) from db;
+   insert test  values (i, s) [(i=1, s="one")];
+   query {for (x <-- test) [x]};
    ```
 
    If the database is correctly configured then all four of these commands should succeed and the result of the last one should look like this:
 
    ```
-   [(f=1,i=1)] : [(f:Int,i:Int)]
+   [(i=1,s="one")] : [(i:Int,s:String)]
    ```
