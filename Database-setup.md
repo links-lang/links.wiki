@@ -20,7 +20,7 @@ The following instructions assume you are installing PostgreSQL and running insi
 
 3. The Links Makefile automatically detects whether the postgresql (or other database) package is installed, and if so compiles in support for the corresponding database driver(s).  If you have already installed Links by building from source, you will need to re-build and re-install it.  If you have installed Links using OPAM, installing the `postgresql` (or other) OPAM module should automatically trigger recompilation of Links.  If this does not happen, you can force Links to be reinstalled using `opam reinstall links`, or, if all else fails, `opam remove links` followed by `opam install links`.
 
-4. Once Links is compiled with database support, the database needs to be configured appropriately with an appropriate username and tables.  We will illustrate this assuming Links is running on the same machine as a PostgreSQL database, which is running at the default port 5432.  First we create a user named `links` on the database.  To do this, using the credentials of the  `postgres` user (which you should remember from when you configured Postgres), run the command:
+4. Once Links is compiled with database support, the database needs to be configured appropriately with an appropriate username and tables.  We will illustrate this assuming Links is running on the same machine as a PostgreSQL database, which is running at the default port 5432.  First we create a user named `links` on the database.  To do this, using the credentials of the  `postgres` user (or after assuming userid `postgres` by doing `sudo su postgres`), run the command:
 
    ```
    psql -c "CREATE DATABASE links;"
