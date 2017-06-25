@@ -151,9 +151,19 @@ In `main()`, we create an "access point" called `ap` using the `new` command. No
 
 You can find a distributed chat server in `examples/distribution/chatserver`. Run it from that directory to get styles to work.
 
+## Implementation
+
+Distribution is implemented through the use of websockets. Each client is assigned a unique client ID, and if websockets are enabled, will then make a request to a websocket connection URL (default is "/ws/").
+
+To implement all of this, we have abstracted and generalised PIDs, channels, and names. You can see these in `processNames.ml`.
+
+Much of the machinery is in `proc.ml`.
+
 ## Still to do
 
 * We don't do anything fancy when a client goes away mid-session. This is the subject of ongoing research, but we're looking to repurpose Affine Sessions (Mostrous & Vasconcelos, 2014).
+
+* Multiple server processes, as opposed to a single distinguished webserver
 
 * Access points for sessions can only reside on the server at the moment.
 
