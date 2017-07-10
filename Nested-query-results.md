@@ -26,11 +26,11 @@ To use nested query results, the following configuration options should be added
     relax_query_type_constraint=on
     shredding=on
 
-If the first option is not enabled, Links's typechecker will complain if you try to write a query with nested results.  Probably it would be a good idea to combine these options, and perhaps also to rename the `shredding` option to something like nested_query_results`.
+If the first option is not enabled, Links's typechecker will complain if you try to write a query with nested results.  Probably it would be a good idea to combine these options, and perhaps also to rename the jargon-y `shredding` option to something like `nested_query_results`.
 
 ## Limitations / Future Work ##
 
-Shredding is currently only known to be supported by **PostgreSQL**.  It should work with other databases that support SQL:1999 (e.g. MonetDB) but this hasn't been tested.  Trying to use shredding with a database other than PostgreSQL will result in undefined behavior (probably just a runtime exception).  It would be good to catch this statically or, failing that, make sure that the runtime exception is not too mysterious.
+Shredding is currently only known to be supported by **PostgreSQL**.  It should work with other databases that support SQL:1999 but this hasn't been tested.  Trying to use shredding with a database other than PostgreSQL will result in undefined behavior (probably just a runtime exception).  It would be good to catch this statically or, failing that, make sure that the runtime exception is not too mysterious.
 
 Links supports some simple forms of aggregation (e.g. SQL's `count`), limiting (e.g. SQL's `limit N`) and sorting (e.g. `order by`).  The interactions between nested query results and these features are not well understood, so for programs that rely on these features, shredding may not be used.  This is a possible area for future work.
 
