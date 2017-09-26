@@ -9,6 +9,9 @@ This wiki contains some information about development and some documentation of 
 * [[Nested query results]] describes Links's support for queries that produce nested results (added in v0.6)
 * [[Realpages]] describes how Links now generates all web pages on the server even if they contain contain code that must be run on the client (added in v0.6)
 * [[AppServer]] describes Links's in-process web server (added in v0.6)
+* [[Effects and Handlers]] describes Links's new support for algebraic effects and handlers (added in v0.7)
+* [[Distribution]] describes Links's new support for distributed processes (added in v0.7)
+
 
 ## Development resources
 
