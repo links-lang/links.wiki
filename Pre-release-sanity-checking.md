@@ -1,4 +1,4 @@
-While many of us work off git branches, a release needs package Links and examples in such a way that they work for users who simply run "opam install links". As a result, we need to be careful to check that a release works before submitting it to OPAM.
+While many of us work off git branches, a release needs to package Links and examples in such a way that they work for users who simply run "opam install links". As a result, we need to be careful to check that a release works before submitting it to OPAM.
 
 Firstly, prepare the release according to https://github.com/links-lang/links/wiki/Release-checklist, but do not run opam publish.
 
