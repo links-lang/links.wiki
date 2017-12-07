@@ -5,6 +5,7 @@ This wiki contains some information about development and some documentation of 
 ## Documentation
 
 * [[Database setup]] describes how to configure Links to use an external database (currently only documents Postgres but others are similar)
+* [[Page splicing]] describes some otherwise-nowhere-documented capabilities for building up pages using XML quasiquotes/antiquotation
 * [[Module System]] describes the module system (added in v0.6)
 * [[Nested query results]] describes Links's support for queries that produce nested results (added in v0.6)
 * [[Realpages]] describes how Links now generates all web pages on the server even if they contain contain code that must be run on the client (added in v0.6)
