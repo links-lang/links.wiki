@@ -12,6 +12,7 @@ This wiki contains some information about development and some documentation of 
 * [[AppServer]] describes Links's in-process web server (added in v0.6)
 * [[Effects and Handlers]] describes Links's new support for algebraic effects and handlers (added in v0.7)
 * [[Distribution]] describes Links's new support for distributed processes (added in v0.7)
+* [[Exceptions and Session Types]] describes extensions to distributed process support to allow for exceptions (added in v0.7)
 * [[JavaScript FFI]] describes Links's new JavaScript foreign function interface (added in v0.7)
 
 
