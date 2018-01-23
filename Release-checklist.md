@@ -1,17 +1,35 @@
 NOTE: Since the move to jbuilder/Dune, the release checklist has changed. New one below!
 
+# First-time setup
+
+Fork and clone https://github.com/ocaml/opam-repository one directory above the Links repository. So for example, if you have Links checked out at `/home/simon/links`, you should also have `/home/simon/opam-repository`.
+
+# Release Pipeline
+
 The new release pipeline uses `topkg`. Everything should be set up such that you can just do the following release pipeline:
+
+From your `links` fork:
 
   1. Do the [[Pre-release sanity checking]]
   2. Update `CHANGES.md` with the new version. Please follow the existing format exactly.
   3. `topkg tag`, which will extract the version number out of `CHANGES.md` and create a new tag
   4. `topkg distrib`, which will build the archive
   5. `topkg publish distrib`, which will push the release to GitHub
-  6. `topkg opam pkg`, which will create an opam package
-  7. `topkg opam submit`, which will submit the release to opam.
-  8.  Bump version number in `basicsettings.ml` (REPL header)
+  6. `cd` to `../opam-repository`, run `git checkout -b links-release-VERSION`, replacing `VERSION` with the version you're releasing, then `cd` back to `links`
+  9. `make opam-pkg`, which will create opam packages and copy them to your repository
+  10. `cd` to `../opam-repository`, `git commit` and `git push`
+  11. Create a pull request to `opam-repository` on GitHub with your new branch, and hope for the best with the CI
+  12. Bump version number in `basicsettings.ml` (REPL header)
+  13. Celebrate!
+
 
 # Troubleshooting
+
+(Please update this with any issues you find. Thanks!)
+
+## warning 41: Some packages are mentionned in package scripts of features, but there is no dependency or depopt toward them: "links"
+
+No idea how to fix this; it seems benign anyway, so safe to ignore unless the opam maintainers want it fixed.
 
 ## Stack overflow during `publish` stage
 
