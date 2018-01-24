@@ -13,7 +13,7 @@ The following instructions explain how to install Links in a freshly installed U
     $ opam init -a
     $ opam switch 4.04.0
     $ eval `opam config env`
-    $ opam install -y postgresql links
+    $ opam install -y postgresql links links-postgresql
     ```
 Again, if using Vagrant then one can automate this by placing the commands in a script "setup.sh" and configuring the Vagrantfile.  (This will take several minutes.)
 
@@ -51,5 +51,5 @@ sudo apt install -y m4 postgresql libpq-dev opam
 opam init -a
 opam switch 4.04.0
 eval `opam config env`
-opam install -y postgresql links
+opam install -y postgresql links links-postgresql
 ```
