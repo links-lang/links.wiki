@@ -45,7 +45,7 @@ The following instructions assume you are installing PostgreSQL and running insi
 5. Next exit the Postgres client and re-start it connecting to database `links` as user `<username>` (with the password chosen above), as follows:
 
    ```
-   psql -d links -u <username>
+   psql -d links -U <username>
    ```
 
    and create some tables, for example:
