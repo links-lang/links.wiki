@@ -11,7 +11,7 @@ The following instructions explain how to install Links in a freshly installed U
     ```
     $ sudo apt install -y m4 postgresql libpq-dev opam
     $ opam init -a
-    $ opam switch 4.04.0
+    $ opam switch 4.06.0
     $ eval `opam config env`
     $ opam install -y postgresql links links-postgresql
     ```
@@ -19,7 +19,7 @@ Again, if using Vagrant then one can automate this by placing the commands in a 
 
 4.  To test that Links is working correctly, do the following (starting from home directory):
     ```
-    cd .opam/4.04.0/share/links
+    cd .opam/4.06.0/share/links
     linx -m --path=examples:examples/games examples/webserver/examples-nodb.links
     ```
 The second command should not return; it starts a Web server running on port 8080 of the VM, which should be mapped to port 8081 of your machine.  Stopping this process will kill the server.
@@ -49,7 +49,7 @@ end
 ```
 sudo apt install -y m4 postgresql libpq-dev opam
 opam init -a
-opam switch 4.04.0
+opam switch 4.06.0
 eval `opam config env`
 opam install -y postgresql links links-postgresql
 ```
