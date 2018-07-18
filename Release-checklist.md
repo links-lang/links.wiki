@@ -15,6 +15,8 @@ From your `links` fork:
   3. `topkg tag`, which will extract the version number out of `CHANGES.md` and create a new tag
   4. `topkg distrib`, which will build the archive
   5. `topkg publish distrib`, which will push the release to GitHub
+        - If it is your first time publishing, when you might need to instruct `topkg` to use your GitHub username, e.g.
+         `TOPKG_GITHUB_AUTH="<Github username>" topkg publish distrib`
   6. `cd` to `../opam-repository`, run `git checkout -b links-release-VERSION`, replacing `VERSION` with the version you're releasing, then `cd` back to `links`
   9. `make opam-pkg`, which will create opam packages and copy them to your repository
   10. `cd` to `../opam-repository`, `git commit` and `git push`
