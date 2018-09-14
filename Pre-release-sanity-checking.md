@@ -6,7 +6,7 @@ Next, ensure all of the unit tests work by running "./run-tests".
 
 Next, preferably on a clean OCaml environment, run (from the base Links source directory):
 
-`opam pin add links-unit.opam .`
+`opam pin add links.opam .`
 
 This will pin the Links install to the current directory, and attempt to install it. First thing to check is that this succeeds.
 
