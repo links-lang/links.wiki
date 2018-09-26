@@ -6,7 +6,7 @@ In order to use relational lenses it is necessary to set the `relational_lenses`
 relational_lenses=true
 ```
 
-And then by running `links --config=config myfile.links`.
+And then by running `linx --config=config myfile.links`.
 
 # Usage
 
