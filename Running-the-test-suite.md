@@ -1,6 +1,6 @@
 To run the Links test suite execute:
 
-    ./run_tests
+    ./run-tests
 
 This will run all the tests defined in `*.tests` files inside `tests` directory, as well as all database tests defined inside `tests/database` directory. If you only want to run some of the tests you can do this by executing
 
@@ -8,11 +8,11 @@ This will run all the tests defined in `*.tests` files inside `tests` directory,
 
 where `foo.tests` is the name of the file with tests you want to run. If you want to skip tests requiring database access run
 
-    ./run_tests no-db
+    ./run-tests no-db
 
 If you want to run only those tests that require database access run
 
-    ./run_tests db-only
+    ./run-tests db-only
 
 To run the tests requiring database access you need to setup PostgreSQL database. Refer to [Database setup](https://github.com/links-lang/links/wiki/Database-setup) for instructions how to compile Links with PostgreSQL support. You also need to create `links` database and have permissions to access it.
 
