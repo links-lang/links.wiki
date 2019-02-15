@@ -482,6 +482,6 @@ groups of mutually recursive bindings.  Since there is an ongoing work on this
        ...
        }; f1
     }; f}
-    ```
+  ```
 
-    Function bindings (`Fun`, `Funs`) are uncurried in the same way.
+  Function bindings (`Fun`, `Funs`) are uncurried in the same way.
