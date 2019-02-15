@@ -425,20 +425,29 @@ groups of mutually recursive bindings.  Since there is an ongoing work on this
 
 **Entry point:** `(DesugarFormlets.desugar_formlets tyenv)#program`
 
-**Invariants before:** Formlet body contains only: `FormBinding`, `Xml`,
+**Invariants before:** `Formlet` body contains only: `FormBinding`, `Xml`,
   `TextNode` or `Block` phrases.
 
-**Invariants after:** No `Formlet`, 'TextNode`, `FormBinding` phrasenodes in
-  AST.
+**Invariants after:** No `Formlet` phrasenodes in AST.  `TextNode` and
+  `FormBinding` that were located inside `Formlet` body are eliminated as well.
 
 
 ### Pages
 
 **Entry point:** `(DesugarPages.desugar_pages tyenv)#program`
 
-**Invariants before:**
+**Invariants before:** `Page` contains only: `FormletPlacement`,
+  `PagePlacement`, `Xml`, `TextNode` or `Block` phrases.
 
-**Invariants after:**
+**Invariants after:** No `Page` phrasenodes in AST.  `FormletPlacement` and
+  `PagePlacement` placed directly under `Page` are also eliminated.  I wonder
+  whether the intention to eliminate `FormletPlacement` and `PagePlacement`
+  phrasenodes completely.  Currently this is not enforced, as hinted by a TODO
+  note.  Firstly, such nodes might appear outside of `Page` phrasenode since
+  `primary_expression` production in the parser admits XML expressions.
+  Secondly, they might appear somewhere in a `Block` expression.  Note that
+  `Block` expressions can only appear under a `Page` expressions if they have
+  been introduced by desugaring - they cannot be created by the parser.
 
 
 ### Functions
