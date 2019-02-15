@@ -410,18 +410,26 @@ groups of mutually recursive bindings.  Since there is an ongoing work on this
 
 **Entry point:** `(DesugarRegexes.desugar_regexes tyenv)#program`
 
-**Invariants before:**
+**Invariants before:** `Regex` phrasenodes appear only as the right argument of
+  `RegexMatch` binop.  And the other way around: if anything else than a `Regex`
+  appear as a rhs of `RegexMatch` an exception is raised.
 
-**Invariants after:**
+**Invariants after:** No `Regex` phrasenodes and no `RegexMatch` binops are
+  present in the tree, which implies that expressions of `regex` AST are erased
+  completely.  All `Regex`es are converted to phrases.  Only variables appear in
+  regexes.  All spliced expressions are replaced with let-bindings placed in a
+  block with the regex they are used in.
 
 
 ### Formlets
 
 **Entry point:** `(DesugarFormlets.desugar_formlets tyenv)#program`
 
-**Invariants before:**
+**Invariants before:** Formlet body contains only: `FormBinding`, `Xml`,
+  `TextNode` or `Block` phrases.
 
-**Invariants after:**
+**Invariants after:** No `Formlet`, 'TextNode`, `FormBinding` phrasenodes in
+  AST.
 
 
 ### Pages
