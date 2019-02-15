@@ -460,14 +460,17 @@ groups of mutually recursive bindings.  Since there is an ongoing work on this
 **Invariants after:** `Section (Project e)` are eliminated by turning them into
   function bindings enclosed inside a block:
 
+  ```
     (.l)
   -->
     { fun f(x:r) {x.l}; f }
+  ```
 
   Note that this is different from what the source code comment in DesugarFuns
   says.  `FunLit` (anonymous functions) are named, uncurried, and eliminated in
   the same way (again, comment says something else):
 
+  ```
     fun [qs](xs1)...(xsk) {e}
   -->
     {fun f[qs](xs1) {
@@ -479,5 +482,6 @@ groups of mutually recursive bindings.  Since there is an ongoing work on this
        ...
        }; f1
     }; f}
+    ```
 
     Function bindings (`Fun`, `Funs`) are uncurried in the same way.
