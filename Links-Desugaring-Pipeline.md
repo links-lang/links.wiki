@@ -424,7 +424,7 @@ which is referred to as `Some (outer, extras)`.  What are `outer` and `extras`?
 **Invariants before:**
 
 **Invariants after:** `Spawn` phrasenodes are replaced with calls to builtin
-  functions `spawnWait`/`spawnAt`/`spawnAngelAt`.  `Receive` prasenodes are
+  functions `spawnWait`/`spawnAt`/`spawnAngelAt`.  `Receive` phrasenodes are
   replaced with `Switch` phrasenodes.
 
 
@@ -434,7 +434,14 @@ which is referred to as `Some (outer, extras)`.  What are `outer` and `extras`?
 
 **Invariants before:**
 
-**Invariants after:**
+**Invariants after:** `DBInsert` phrasenodes are absent from the AST (replaced
+  with calls to built-in functions).
+
+This module looks like a leftover from some earlier design.  According to the
+comment desugaring of delete statements has been moved to the IR and the same
+should happen for insert statements, which would make this module obsolete.
+
+NOTE: `labels` field is ignored.
 
 
 ### Fors
