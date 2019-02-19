@@ -272,11 +272,15 @@ this transformation, but I don't understand it.
 
 ### Handlers
 
+Note: Daniel says it's dead code and he plans to remove it.
+
 **Entry point:** `DesugarHandlers.desugar_handlers_early#program`
 
 **Invariants before:**
 
-**Invariants after:**
+**Invariants after:** `HandlerLit` phrases and `Handler` bindings are absent
+  from the AST (converted to function literals and function bindings
+  respectively).
 
 
 ### XML "l:" attributes
@@ -455,6 +459,7 @@ NOTE: `labels` field is ignored.
 
 Desugars `for` comprehensions into primitives (`for` -> `concatMap`, `order by`
 -> `sortBy`, `where` -> `if then else`).
+
 
 ### Regular expressions
 
