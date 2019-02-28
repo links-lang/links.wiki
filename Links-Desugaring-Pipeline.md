@@ -539,3 +539,7 @@ Desugars `for` comprehensions into primitives (`for` -> `concatMap`, `order by`
   ```
 
   Function bindings (`Fun`, `Funs`) are uncurried in the same way.
+
+## Questions:
+
+  1. What eliminates `QualifiedVar`, `LensKeysLit` and `LensFunDepsLit`?
