@@ -117,3 +117,28 @@ xmlLexer.mll
 xmlParser.mly
 
 ```
+
+Some proposals by @jstolarek below.  I only listed those that differ from James'
+proposals.  Also, these are probably not final.
+
+```
+checkXmlQuasiquotes.ml  --> checkXMLQuasiQuotes.ml
+dbDriverDynload.ml   --> databaseDriverLoader.ml
+desugarCP.ml  --> ???
+desugarDbs.ml  --> desugarQueries.ml
+multipart.ml  --> parseMultipart.ml
+notfound.ml  --> notFound.ml
+parse.ml  --> parseLinks.ml
+proc.ml  --> process.ml
+resolveJsonState.ml  --> resolveJSONState.ml
+sugarConstructors.ml  --> linksConstructors.ml
+sugarConstructorsIntf.ml  --> linksConstructorsIntf.ml
+sugarTraversals.ml  --> linksTraversals.ml
+sugartoir.ml   --> linksToIR.ml
+sugartypes.ml  --> linksSyn.ml
+transformSugar.ml --> linksTransforms.ml
+typeSugar.ml  --> typecheck.ml
+```
+
+I find CP shortcut (in desugarCP) very uninformative.  Don't know how to replace
+it.
