@@ -1,0 +1,28 @@
+_Ocamlformat has not officially been adopted by the links project. This is simply a guide to introduce it._
+
+# Installation
+
+Install Ocamlformat using `opam install ocamlformat`
+
+## Emacs setup:
+Add the opam `site-lisp` directory to your load path, then load the ocamlformat file.
+
+```
+(push "~/.opam/4.07.0/share/emacs/site-lisp/" load-path)
+(require 'ocamlformat)
+```
+
+# Usage
+
+## Formatting the document
+
+### Commandline
+Just call `ocamlformat <file-name>` to format a file.
+
+It is possible to use the script `tools/rules/ocamlformat_check.skip fix` to apply to all files.
+
+### Emacs
+Use the `ocamlformat` command (invoke using Alt-q).
+
+It is also possible to use `ocamlformat-write-on-save` to have ocamlformat run automatically.
+
