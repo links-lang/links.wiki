@@ -14,7 +14,7 @@ This wiki contains some information about development and some documentation of 
 * [[Distribution]] describes Links's new support for distributed processes (added in v0.7)
 * [[Exceptions and Session Types]] describes extensions to distributed process support to allow for exceptions (added in v0.7)
 * [[JavaScript FFI]] describes Links's new JavaScript foreign function interface (added in v0.7)
-
+* [[Relational Lenses]] describes support for updatable views in Links (added in v0.8)
 
 ## Development resources
 
