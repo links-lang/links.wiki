@@ -51,3 +51,6 @@ Ensure that documentation comments `(** ... *)` are formatted before the declara
 ```
 doc-comments=before
 ```
+
+## Further settings
+It is worth reading the man page for ocamlformat using `man ocamlformat` or `ocamlformat --help`.
