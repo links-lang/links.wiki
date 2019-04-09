@@ -41,6 +41,8 @@ To prevent a file from being run add the file directive to the top of the file:
 ```
 
 ## Recommended links settings
+These settings are set by default in the `.ocamlformat` file.
+
 Make sure that match cases aren't put on the same line:
 ```
 break-cases=toplevel
