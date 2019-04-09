@@ -26,3 +26,28 @@ Use the `ocamlformat` command (invoke using Alt-q).
 
 It is also possible to use `ocamlformat-write-on-save` to have ocamlformat run automatically.
 
+# Configuration
+
+Ocamlformat has multiple ways to change settings:
+- project wide (`.ocamlformat` file)
+- environmental variable `OCAMLFORMAT=option=val`
+- file wide `[@@@ocamlformat "option=val"]`
+- expression `[@@ocamlformat "option=val"]`
+
+## Disable per file
+To prevent a file from being run add the file directive to the top of the file:
+```
+[@@@ocamlformat "disable"]
+```
+
+## Recommended links settings
+Make sure that match cases aren't put on the same line:
+```
+break-cases=toplevel
+```
+
+
+Ensure that documentation comments `(** ... *)` are formatted before the declaration:
+```
+doc-comments=before
+```
