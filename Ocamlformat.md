@@ -34,11 +34,19 @@ Ocamlformat has multiple ways to change settings:
 - file wide `[@@@ocamlformat "option=val"]`
 - expression `[@@ocamlformat "option=val"]`
 
-## Disable per file
-To prevent a file from being run add the file directive to the top of the file:
+## Disabling
+There are several methods of disabling `ocamlformat` for certain pieces of code.
+
+Formatting can be disabled for whole files by adding them to the `.ocamlformat-ignore` file in a project. Alternatively, 
+`[@@@ocamlformat "disable"]` can be put in a file to disable formatting for the whole file.
+
+
+To disable formatting *locally*, one can add
 ```
-[@@@ocamlformat "disable"]
+[@@ocamlformat "disable"]
 ```
+to disable formatting for a particular binding/expression/etc.
+
 
 ## Recommended links settings
 These settings are set by default in the `.ocamlformat` file.
