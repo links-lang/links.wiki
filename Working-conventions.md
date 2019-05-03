@@ -81,7 +81,7 @@ This fetches the latest changes on the remote branch, merges them into the local
 
 ## Dealing efficiently with rebase conflicts
 
-If you are working on a large feature branch that you are often rebasing against latest changes you might find yourself resolving same merge conflicts over and over. Git has a hidden feature called `rerere` (REmember REbase REsolutions) to help in such scenarios. See [here](https://git-scm.com/book/en/v2/Git-Tools-Rerere) for detailed explanation and instructions.
+If you are working on a large feature branch that you are often rebasing against latest changes you might find yourself resolving same merge conflicts over and over. Git has a hidden feature called `rerere` (reuse recorded resolution) to help in such scenarios. See [here](https://git-scm.com/book/en/v2/Git-Tools-Rerere) for detailed explanation and instructions.
 
 # Code conventions
 
