@@ -87,11 +87,11 @@ If you are working on a large feature branch that you are often rebasing against
 
 ## Trailing whitespace
 
-We should strive to eliminate trailing whitespaces from our source code. If you are using Emacs add these two lines to your `.emacs` configuration file:
+Introducing trailing whitespaces to the source code will cause CI to fail. To avoid adding them by accident add these two lines to your `.emacs` configuration file:
 
 ```
 (setq-default show-trailing-whitespace t)
 (setq-default indicate-empty-lines t)
 ```
 
-This will highlight trailing whitespaces. Whenever you are changing a source file that contains trailing whitespaces please delete at least some of them. You can also delete all trailing whitespaces in a file with `M-x delete-trailing-whitespace`.
+This will highlight trailing whitespaces so that they don't go unnoticed. You can also delete all trailing whitespaces in a file with `M-x delete-trailing-whitespace`.
