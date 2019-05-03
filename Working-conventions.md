@@ -25,8 +25,8 @@ Say that somebody created a pull request called `foo`. Assuming you are on the u
 ```
 git fetch origin                # grab the pull request from origin repository
 git checkout -b foo origin/foo  # create a local branch for the pull request
-git rebase sessions             # rebase pull request on top of latest changes
-git checkout sessions           # switch to sessions branch
+git rebase -i master            # interactively rebase a pull request on top of latest changes
+git checkout master             # switch to sessions branch
 git merge foo                   # merge pull request into sessions
 git push                        # push changes to the public repo
 ```
