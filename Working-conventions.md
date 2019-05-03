@@ -25,16 +25,16 @@ Say that somebody created a pull request called `foo`. Assuming you are on the u
 ```
 git fetch origin                # grab the pull request from origin repository
 git checkout -b foo origin/foo  # create a local branch for the pull request
-git rebase -i master            # interactively rebase a pull request on top of latest changes
+git rebase master               # rebase a pull request on top of latest changes
 git checkout master             # switch to sessions branch
 git merge foo                   # merge pull request into sessions
 git push                        # push changes to the public repo
 ```
 
-Remember to replace `foo` with the actual name of the pull request branch. Last step assumes that you are tracking the `sessions` branch from `origin` repo. If not, then you need to run:
+Remember to replace `foo` with the actual name of the pull request branch. Last step assumes that you are tracking the `master` branch from `origin` repo. If not, then you need to run:
 
 ```
-git push origin sessions
+git push origin master
 ```
 
 Two crucial parts in the above procedure are:
@@ -47,19 +47,19 @@ Two crucial parts in the above procedure are:
 This is essentially the same as merging pull requests. The only difference being that in step (2) you don't create a new branch but instead checkout an existing one. So assuming that you have a branch called `bar` and you are on an up-to-date `sessions` branch you would need to type:
 
 ```
-git checkout bar          # create a local branch for the pull request
-git rebase sessions       # rebase pull request on top of latest changes
-git checkout sessions     # switch to sessions branch
-git merge bar             # merge pull request into sessions
-git push                  # push changes to the public repo
+git checkout bar      # create a local branch for the pull request
+git rebase master     # rebase a branch on top of latest changes
+git checkout master   # switch to sessions branch
+git merge bar         # merge pull request into sessions
+git push              # push changes to the public repo
 ```
 
 ## Interactive rebasing
 
-You can run rebase in interactive mode by providing `-i` switch. To rebase your current branch interactively on top of `sessions` branch you need to run:
+You can run rebase in interactive mode by providing `-i` switch. To rebase your current branch interactively on top of `master` branch you need to run:
 
 ```
-git rebase -i sessions
+git rebase -i master
 ```
 
 This will allow you to clean up commit history during a rebase by:
@@ -81,7 +81,7 @@ This fetches the latest changes on the remote branch, merges them into the local
 
 ## Dealing efficiently with rebase conflicts
 
-If you are working on a large feature branch that you are often rebasing against latest changes you might find yourself resolving same merge conflicts over and over. Git has a hidden feature called `rerere` to help in such scenarios. See [here](https://git-scm.com/blog/2010/03/08/rerere.html) for detailed explanation and instructions.
+If you are working on a large feature branch that you are often rebasing against latest changes you might find yourself resolving same merge conflicts over and over. Git has a hidden feature called `rerere` (REmember REbase REsolutions) to help in such scenarios. See [here](https://git-scm.com/blog/2010/03/08/rerere.html) for detailed explanation and instructions.
 
 # Code conventions
 
