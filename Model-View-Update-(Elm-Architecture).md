@@ -132,5 +132,5 @@ There are some example applications in the `examples/mvu` directory:
 - `pong.links`: an implementation of Pong (!)
 - `todomvc/todoMVC.links`: an implementation of [TodoMVC](http://todomvc.com/)
 
-## Status
-The MVU system was the result of @Buroni 's internship way back in time. I've been using this for my GtoPdb clone.
+## Acknowledgements
+The MVU system was the result of Jake Browning's (@Buroni) internship way back in time. It has since been extended and modified by Simon Fowler, who is the current maintainer.
