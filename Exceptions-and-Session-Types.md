@@ -1,4 +1,4 @@
-The draft paper "Session Types without Tiers" (http://simonjf.com/drafts/chomp-draft-nov17.pdf) explains an exception handling mechanism which is safe in the presence of linear session channels. As of version 0.7.2, this is included in Links.
+The paper "Exceptional Asynchronous Session Types: Session Types without Tiers" (http://simonjf.com/drafts/zap.pdf) explains an exception handling mechanism which is safe in the presence of linear session channels. As of version 0.7.2, this is included in Links.
 
 The key idea is to add three new constructs:
 
