@@ -2,6 +2,12 @@ Welcome to the Links wiki!
 
 This wiki contains some information about development and some documentation of recent features.  
 
+## Getting started
+
+The two most important wiki pages for installing Links are:
+* [[Installing Links on a fresh VM]]
+* [[Database setup]]
+
 ## Documentation
 
 * [[Database setup]] describes how to configure Links to use an external database (currently only documents Postgres but others are similar)
