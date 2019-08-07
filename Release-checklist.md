@@ -4,6 +4,13 @@ NOTE: Since the move to jbuilder/Dune, the release checklist has changed. New on
 
 Fork and clone https://github.com/ocaml/opam-repository one directory above the Links repository. So for example, if you have Links checked out at `/home/simon/links`, you should also have `/home/simon/opam-repository`.
 
+# Things to note
+Our release pipeline is slightly non-standard since we release three packages: `links`, `links-sqlite3`, and `links-postgresql`. All of these must be released at the same time, since the DB drivers depend on `links`.
+
+All have the same binary package (but different `opam` configurations, so the different packages install different things).
+
+The release pipeline is therefore set up to tag and release `links` on GitHub, and then generate `opam` packages for all three packages which use the same release artifact. This is done using some Makefile magic since it's not officially supported by the `dune-release` tool.
+
 # Release Pipeline
 
 The new release pipeline uses `dune-release`. Everything should be set up such that you can just do the following release pipeline:
