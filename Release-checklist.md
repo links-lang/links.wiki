@@ -6,17 +6,17 @@ Fork and clone https://github.com/ocaml/opam-repository one directory above the 
 
 # Release Pipeline
 
-The new release pipeline uses `topkg`. Everything should be set up such that you can just do the following release pipeline:
+The new release pipeline uses `dune-release`. Everything should be set up such that you can just do the following release pipeline:
 
 From your `links` fork:
 
   1. Do the [[Pre-release sanity checking]]
   2. Update `CHANGES.md` with the new version. Please follow the existing format exactly.
-  3. `topkg tag`, which will extract the version number out of `CHANGES.md` and create a new tag
-  4. `topkg distrib`, which will build the archive
-  5. `topkg publish distrib`, which will push the release to GitHub
-        - If it is your first time publishing, when you might need to instruct `topkg` to use your GitHub username, i.e.
-         `TOPKG_GITHUB_AUTH="<Github username>" topkg publish distrib`
+  3. `dune-release tag`, which will extract the version number out of `CHANGES.md` and create a new tag
+  4. `dune-release distrib`, which will build the archive
+  5. `dune-release publish distrib`, which will push the release to GitHub
+        - If it is your first time publishing, when you might need to instruct `dune-release` to use your GitHub username, i.e.
+         `dune-release_GITHUB_AUTH="<Github username>" dune-release publish distrib`
   6. `cd` to `../opam-repository`, run `git checkout -b links-release-VERSION`, replacing `VERSION` with the version you're releasing, then `cd` back to `links`
   9. `make opam-pkg`, which will create opam packages and copy them to your repository
   10. `cd` to `../opam-repository`, `git commit` and `git push`
@@ -29,13 +29,13 @@ From your `links` fork:
 
 (Please update this with any issues you find. Thanks!)
 
-## warning 41: Some packages are mentionned in package scripts of features, but there is no dependency or depopt toward them: "links"
+## warning 41: Some packages are mentioned in package scripts of features, but there is no dependency or depopt toward them: "links"
 
 No idea how to fix this; it seems benign anyway, so safe to ignore unless the opam maintainers want it fixed.
 
 ## Stack overflow during `publish` stage
 
-For some reason, odoc doesn't like our codebase at the moment. My guess is the outdated preprocessing stuff. In any case,  at the moment ensure you're running `topkg publish distrib` instead of just `topkg publish`.
+For some reason, odoc doesn't like our codebase at the moment. My guess is the outdated preprocessing stuff. In any case,  at the moment ensure you're running `dune-release publish distrib` instead of just `dune-release publish`.
 
 ## "No package delegate found"
 
