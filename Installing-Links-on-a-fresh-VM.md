@@ -1,5 +1,7 @@
 # Installing Links on a fresh VM using VirtualBox / Vagrant
-## Current as of 0.7.3
+## 0.7.3 (prior to OPAM 2.x)
+
+**Note** the following instructions assume OPAM version `1.2.2` or less. They will not work with the latest OPAM `2.x` versions.
 
 The following instructions explain how to install Links in a freshly installed Ubuntu 16.04 machine.  You can use [VirtualBox](https://www.virtualbox.org/) manually or use [Vagrant](http://www.vagrantup.com/) to automate most of the steps.  If you use Vagrant, you can use the `Vagrantfile` and `setup.sh` files below: placing them in a new directory and typing "vagrant up" should perform the first three steps automatically.  If this doesn't work, though, following the steps manually may help you to understand why.
 
