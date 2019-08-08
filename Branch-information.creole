@@ -56,43 +56,6 @@ Owner: James Cheney (work done by summer intern Xupeng Li)
 Description: Fixes a problem with displaying error messages when Links is in web mode.
 }}}
 
-
-
-{{{
-Branch: effect-handlers
-Parent: sessions
-Owner: Daniel Hillerström
-Description: Implementation of algebraic effects and handlers.
-}}}
-
-{{{
-Branch: effect-handlers+sessions
-Parent: sessions
-Owner: Daniel Hillerström
-Description: A merge of effect-handlers and sessions branches.
-}}}
-
-{{{
-Branch: effect-handlers-compilation
-Parent: effect-handlers
-Owner: Daniel Hillerström
-Description: A compiler for server-side Links with effect handlers. (**WILL BE DELETED SOON**)
-}}}
-
-{{{
-Branch: js-T62-oasis-build-system
-Parent: sessions
-Owner: Janek Stolarek
-Description: Experimental replacement of OCamlMake-based build system with a Oasis build system. See #62 (original ticket) and #78 (pull request) for more discussion.
-}}}
-
-{{{
-Branch: multicore-compiler
-Parent: effect-handlers-compilation
-Owner: Daniel Hillerström
-Description: A compiler Links with effect handlers with multicore support.
-}}}
-
 {{{
 Branch: query-compilation
 Parent: master
