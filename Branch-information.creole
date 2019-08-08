@@ -39,7 +39,7 @@ This page focuses on "research project" branches, which tend to be long-lived.  
 
 {{{
 Branch: master
-Owner: Sam Lindley, Garrett Morris
+Owner: Sam Lindley
 Description: The main Links branch.
 }}}
 
