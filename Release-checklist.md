@@ -20,7 +20,7 @@ From your `links` fork:
   1. Do the [[Pre-release sanity checking]]
   2. Update `CHANGES.md` with the new version. Please follow the existing format exactly.
   3. `dune-release tag`, which will extract the version number out of `CHANGES.md` and create a new tag
-  4. `dune-release distrib`, which will build the archive
+  4. `dune-release distrib`, which will build the archive (the linter will fail on the `doc` field -- this can safely be ignored)
   5. `dune-release publish distrib`, which will push the release to GitHub
         - If it is your first time publishing, when you might need to instruct `dune-release` to use your GitHub username, i.e.
          `dune-release_GITHUB_AUTH="<Github username>" dune-release publish distrib`
