@@ -14,9 +14,12 @@ where `foo.tests` is the name of the file with tests you want to run.
 
 There are database tests in the subdirectories `tests/{database,shredding,relational-lenses}`.  `run-tests` does **not** run the database tests by default.  If you want to run tests requiring database access then execute one of the following:
 
+    ./run-tests unit
     ./run-tests database
     ./run-tests shredding
     ./run-tests relational-lenses
+
+The unit tests run against the local database configuration (`tests/unit/config`) and if that file is not present, copies it from the `config.sample` file in the same directory.  This file gives the default PostgreSQL configuration used in the CI.  Currently, running unit tests on other databases is not supported and the unit tests are not managed by the `run-database-tests` script or `testsuite.json` configuration files.
 
 To run the tests from `run-tests` you need to setup a database, preferably PostgreSQL since other databases are not yet fully supported.  Refer to [Database setup](https://github.com/links-lang/links/wiki/Database-setup) for instructions how to compile Links with PostgreSQL support. You also need to create a `links` database and `links` user account and configure the database permissions appropriately, as described on the wiki page just mentioned.  
 
