@@ -12,10 +12,12 @@ This will pin the Links install to the current directory, and attempt to install
 
 Next, check that the Links REPL works by typing "linx", and evaluating a simple expression (for example, 2+2).
 
-Next, you need to check the examples work. To do this (assuming a switch of 4.06.1 -- change this to the switch you're on), firstly navigate to your home directory then type:
+Next, you need to check the examples work. To do this (assuming a switch of 4.08.1 -- change this to the switch you're on), firstly navigate to your home directory then type:
 
+```
 cd .opam/4.06.1/share/links
 linx -m --path=examples:examples/games:examples/dictionary examples/webserver/examples-nodb.links
+```
 
 Navigate to "http://localhost:8080" and ensure that all of the non-DB examples work.
 
