@@ -20,11 +20,12 @@ From your `links` fork:
   1. Do the [[Pre-release sanity checking]]
   2. Update `CHANGES.md` with the new version. Please follow the existing format exactly.
   3. `dune-release tag`, which will extract the version number out of `CHANGES.md` and create a new tag
-  4. `dune-release distrib`, which will build the archive (the linter will fail on the `doc` field -- this can safely be ignored)
-  5. `dune-release publish distrib`, which will push the release to GitHub
+  4. Make sure that github has your ssh public key. If `ssh -T git@github.com` fails, go to https://github.com/settings/keys and add your public key.
+  5. `dune-release distrib`, which will build the archive (the linter will fail on the `doc` field -- this can safely be ignored)
+  6. `dune-release publish distrib`, which will push the release to GitHub
         - If it is your first time publishing, when you might need to instruct `dune-release` to use your GitHub username, i.e.
-         `dune-release_GITHUB_AUTH="<Github username>" dune-release publish distrib`
-  6. `cd` to `../opam-repository`, run `git checkout -b links-release-VERSION`, replacing `VERSION` with the version you're releasing, then `cd` back to `links`
+         `dune-release config set user "<Github username>"`. You may need to do `mkdir -p ~/.config/dune` beforehand.
+  7. `cd` to `../opam-repository`, run `git checkout -b links-release-VERSION`, replacing `VERSION` with the version you're releasing, then `cd` back to `links`
   9. `make opam-pkg`, which will create opam packages and copy them to your repository
   10. `cd` to `../opam-repository`, `git commit` and `git push`
   11. Create a pull request to `opam-repository` on GitHub with your new branch, and hope for the best with the CI
