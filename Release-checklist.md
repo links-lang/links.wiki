@@ -26,12 +26,12 @@ From your `links` fork:
         - If it is your first time publishing, when you might need to instruct `dune-release` to use your GitHub username, i.e.
          `dune-release config set user "<Github username>"`. You may need to do `mkdir -p ~/.config/dune` beforehand.
   7. `cd` to `../opam-repository`, run `git checkout -b links-release-VERSION`, replacing `VERSION` with the version you're releasing, then `cd` back to `links`
-  9. `make opam-pkg`, which will create opam packages and copy them to your repository
-  10. `cd` to `../opam-repository`, `git commit` and `git push`
-  11. Create a pull request to `opam-repository` on GitHub with your new branch, and hope for the best with the CI
-  12. Bump version number in `basicsettings.ml` (REPL header)
-  13. Bump the advertised version number on the website (https://github.com/links-lang/links-lang.github.io)
-  14. Celebrate!
+  8. `make opam-pkg`, which will create opam packages and copy them to your repository
+  9. `cd` to `../opam-repository`, `git commit` and `git push`
+  10. Create a pull request to `opam-repository` on GitHub with your new branch, and hope for the best with the CI
+  11. Bump version number in `basicsettings.ml` (REPL header)
+  12. Bump the advertised version number on the website (https://github.com/links-lang/links-lang.github.io)
+  13. Celebrate!
 
 
 # Troubleshooting
