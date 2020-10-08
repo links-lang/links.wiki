@@ -1,15 +1,15 @@
-NOTE: Since the move to jbuilder/Dune, the release checklist has changed. New one below!
+NOTE: Since the move to Dune, the release checklist has changed. New one below!
 
 # First-time setup
 
 Fork and clone https://github.com/ocaml/opam-repository one directory above the Links repository. So for example, if you have Links checked out at `/home/simon/links`, you should also have `/home/simon/opam-repository`.
 
 # Things to note
-Our release pipeline is slightly non-standard since we release three packages: `links`, `links-sqlite3`, and `links-postgresql`. All of these must be released at the same time, since the DB drivers depend on `links`.
+Our release pipeline is slightly non-standard since we release three packages: `links`, `links-mysql`, `links-sqlite3`, and `links-postgresql`. All of these must be released at the same time, since the DB drivers depend on `links`.
 
 All have the same binary package (but different `opam` configurations, so the different packages install different things).
 
-The release pipeline is therefore set up to tag and release `links` on GitHub, and then generate `opam` packages for all three packages which use the same release artifact. This is done using some Makefile magic since it's not officially supported by the `dune-release` tool.
+The release pipeline is therefore set up to tag and release `links` on GitHub, and then generate `opam` packages for all four packages which use the same release artifact. This is done using some Makefile magic since it's not officially supported by the `dune-release` tool.
 
 # Release Pipeline
 
@@ -30,7 +30,8 @@ From your `links` fork:
   10. `cd` to `../opam-repository`, `git commit` and `git push`
   11. Create a pull request to `opam-repository` on GitHub with your new branch, and hope for the best with the CI
   12. Bump version number in `basicsettings.ml` (REPL header)
-  13. Celebrate!
+  13. Bump the advertised version number on the website (https://github.com/links-lang/links-lang.github.io)
+  14. Celebrate!
 
 
 # Troubleshooting
