@@ -5,7 +5,7 @@ NOTE: Since the move to Dune, the release checklist has changed. New one below!
 Fork and clone https://github.com/ocaml/opam-repository one directory above the Links repository. So for example, if you have Links checked out at `/home/simon/links`, you should also have `/home/simon/opam-repository`.
 
 # Things to note
-Our release pipeline is slightly non-standard since we release three packages: `links`, `links-mysql`, `links-sqlite3`, and `links-postgresql`. All of these must be released at the same time, since the DB drivers depend on `links`.
+Our release pipeline is slightly non-standard since we release four packages: `links`, `links-mysql`, `links-mysql8`, `links-sqlite3`, and `links-postgresql`. All of these must be released at the same time, since the DB drivers depend on `links`.
 
 All have the same binary package (but different `opam` configurations, so the different packages install different things).
 
