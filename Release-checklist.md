@@ -18,9 +18,9 @@ The bundling and publishing of packages targeted for release are automated. If y
 2. Update `CHANGES.md` with the new version. Please follow the existing format exactly.
 3. Type `make opam-release` to start the interactive release process. The following is a brief guide for Links maintainers to achieve full marks on the release quiz.
   + `[?] Create git tag X.Y.Z for HEAD? [Y/n]` answer `Y`.
-  + `[?] Push tag 0.9.3 to git@github.com:links-lang/links.git? [Y/n]` answer `Y`.
-  + `[?] Create release 0.9.3 on git@github.com:links-lang/links.git? [Y/n]` answer `Y`.
-  + `[?] Upload _build/links-0.9.3.tbz as release asset? [Y/n]` answer `Y`.
+  + `[?] Push tag X.Y.Z to git@github.com:links-lang/links.git? [Y/n]` answer `Y`.
+  + `[?] Create release X.Y.Z on git@github.com:links-lang/links.git? [Y/n]` answer `Y`.
+  + `[?] Upload _build/links-X.Y.Z.tbz as release asset? [Y/n]` answer `Y`.
   + Now the interactive process might ask you for your GitHub details
     ```
        What is your GitHub ID?
