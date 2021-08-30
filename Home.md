@@ -18,6 +18,7 @@ The two most important wiki pages for installing Links are:
 * [[Web page generation]] describes how Links now generates all web pages on the server even if they contain code that must be run on the client (added in v0.6)
 * [[AppServer]] describes Links's built-in web server (added in v0.6)
 * [[Effects and Handlers]] describes Links's new support for algebraic effects and handlers (added in v0.7)
+  * [[Effect Sugar]] describes the syntactic sugar for Effects (updated in v0.9.4)
 * [[Distribution]] describes Links's new support for distributed processes (added in v0.7)
 * [[Exceptions and Session Types]] describes extensions to distributed process support to allow for exceptions (added in v0.7)
 * [[JavaScript FFI]] describes Links's new JavaScript foreign function interface (added in v0.7)
