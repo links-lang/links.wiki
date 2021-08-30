@@ -1,4 +1,4 @@
-Links has fine-grained syntactic sugar for Effects that allows one to select exactly what (de)sugaring they want.
+Links has fine-grained syntactic sugar for Effects that allows one to select exactly what (de)sugaring they want. This syntactic sugar is concerned only with types (both inferred and provided by user).
 
 Most of the syntactic sugar is only active when the setting `effect_sugar` is set to `true`. When this is the case, the fine-grained `effect_sugar_policy` is used to select which components of the effect sugar one wants to activate.
 
@@ -39,7 +39,7 @@ There is also the **Implicit Shared Effect Variable** which gets the special sta
 
 ## Sugar options
 
-Different options affect the Roundtrip[^1] printer output **[O]**, the input (parser or desugaring) **[I]**, or both **[IO]**.
+Different options affect the Roundtrip [1] printer output **[O]**, the input (parser or desugaring) **[I]**, or both **[IO]**.
 
 - **[O] `presence_omit`** [shortcut `pres`] - hide presence-polymorphic operations in open effect rows
 
@@ -76,6 +76,56 @@ Different options affect the Roundtrip[^1] printer output **[O]**, the input (pa
   ```
 
   - **[I]**: The inverse of `alias` is performed by default if `effect_sugar` is `true`. See below in *Desugaring: Operation Propagation and Aliases*.
+
+- **[O] `contract_operation_arrows`** [shortcut `contract`] - contracts operation arrows in effect rows in the following cases:
+
+  ```links
+  E:(a) {}-> b    ↦ E:(a) -> b
+        ^^^^              ^^
+  E:() {}-> a     ↦ E:a
+    ^^                ^
+
+
+  sig f : () {E:() {}-> a}-> a
+  fun f() { do E };
+  ↦
+  f : () {E:a}-> a
+  ```
+
+  - **[I]**: The inverse of `contract` is performed *always* - irrespective of the `effect_sugar` setting.
+
+- **[IO] `open_default`** [shortcut `open`] - effect rows are open by default; uses `{fields| .}` to mean a closed row
+
+  ```links
+  # without `open_default`
+  sig f : () {E:() {}-> a}-> a
+             ^^^^^^^^^^^^^
+  fun f() { do E }
+
+  sig g : () {E:() {}-> a|_}-> a
+             ^^^^^^^^^^^^^^^
+  fun g() { do E }
+
+  f : () {E:() {}-> a}-> a
+               ^^    ^
+  g : () {E:() {}-> a|_}-> a
+               ^^    ^^^
+
+  ↦ (applying `open_default`)
+  f : () {E:() { | .}-> a| .}-> a
+                 ^^^^    ^^^^
+  g : () {E:() { | .}-> a}-> a
+                 ^^^^    ^
+
+  # this works well together with arrow contractions
+  # (see the options above)
+
+  ↦ (applying both `open_default` and `contract_operation_arrows`)
+  f : () {E:() -> a| .}-> a
+                   ^^^^
+  g : () {E:() -> a}-> a
+                   ^
+  ```
 
 - **[O] `arrows_show_implicit_effect_variable`** [shortcut `show_implicit`] - display the implicit shared effect on function arrows, and hide fresh effect variables instead. See examples from #986 at the bottom.
 
@@ -131,55 +181,6 @@ Different options affect the Roundtrip[^1] printer output **[O]**, the input (pa
   sig f : (a) -e-> (b) -e-> (c) -e-> d
   ```
 
-- **[O] `contract_operation_arrows`** [shortcut `contract`] - contracts operation arrows in effect rows in the following cases:
-
-  ```links
-  E:(a) {}-> b    ↦ E:(a) -> b
-        ^^^^              ^^
-  E:() {}-> a     ↦ E:a
-    ^^                ^
-
-
-  sig f : () {E:() {}-> a}-> a
-  fun f() { do E };
-  ↦
-  f : () {E:a}-> a
-  ```
-
-  - **[I]**: The inverse of `contract` is performed always - irrespective of the `effect_sugar` setting.
-
-- **[IO] `open_default`** [shortcut `open`] - effect rows are open by default; uses `{fields| .}` to mean a closed row
-
-  ```links
-  # without `open_default`
-  sig f : () {E:() {}-> a}-> a
-             ^^^^^^^^^^^^^
-  fun f() { do E }
-
-  sig g : () {E:() {}-> a|_}-> a
-             ^^^^^^^^^^^^^^^
-  fun g() { do E }
-
-  f : () {E:() {}-> a}-> a
-               ^^    ^
-  g : () {E:() {}-> a|_}-> a
-               ^^    ^^^
-
-  ↦ (applying `open_default`)
-  f : () {E:() { | .}-> a| .}-> a
-                 ^^^^    ^^^^
-  g : () {E:() { | .}-> a}-> a
-                 ^^^^    ^
-
-  # this works well together with arrow contractions
-  # (see the options above)
-
-  ↦ (applying both `open_default` and `contract_operation_arrows`)
-  f : () {E:() -> a| .}-> a
-                   ^^^^
-  g : () {E:() -> a}-> a
-                   ^
-  ```
 - **[I] `final_arrow_shares_with_alias`** [shortcut `final_arrow`]:
 
   Where a last arrow is followed by a type alias containing an effect variable as its range, and the arrow has an implicit effect variable, the two may unify = share the effect variable.
@@ -249,6 +250,14 @@ Different options affect the Roundtrip[^1] printer output **[O]**, the input (pa
 
   This way, the two possibilities (exemplified by `S`, where the effect needs to be shared on the arrows transforming it; and `Comp`, where this is not the case) are transformed by desugaring and type inference to the intended types.
 
+## Desugaring: Operation Propagation and Aliases
+
+When `effect_sugar` is `true` (and irrespective of `effect_sugar_policy`), the desugaring pass tries to detect when there is an effect row missing as the last argument to a type application (see `alias_omit` above, this is the inverse). When this is the case, a new effect row with the *implicit shared effect variable* is inserted in that place.
+
+The desugaring pass also *propagates* operation labels: this means that it will collect all operation labels associated with **each** effect variable (separately!), and then inserts each label as *polymorphic in its presence* (with a *fresh* presence variable) into the rows that have that variable and do not already contain the label.
+
+This is a form of kind inference and unification that happens during the desugaring pass.
+
 ---
 
-[^1]: The old printer also did some sugaring, mostly hiding the implicit shared effect variable. This is not described here, because I (Samo) know little about the details, and it is only affected by `effect_sugar`, not `effect_sugar_policy`.
+[1]: The old printer also did some sugaring, mostly hiding the implicit shared effect variable. This is not described here, because I (Samo) know little about the details, and it is only affected by `effect_sugar`, not `effect_sugar_policy`.
