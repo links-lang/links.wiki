@@ -1,5 +1,3 @@
-[WIP]
-
 Links has fine-grained syntactic sugar for Effects that allows one to select exactly what (de)sugaring they want.
 
 Most of the syntactic sugar is only active when the setting `effect_sugar` is set to `true`. When this is the case, the fine-grained `effect_sugar_policy` is used to select which components of the effect sugar one wants to activate.
@@ -33,7 +31,15 @@ A short version of this documentation is available in Links by entering:
 
 # Parts of Effect Sugar and associated options
 
-Different options affect the Roundtrip printer output **[O]**, the input (parser or desugaring) **[I]**, or both **[IO]**.
+## Shared Effect Variables
+
+The basis of large part of the effect sugar is that some effect variables are shared across multiple effect rows. Row polymorphism requires that all rows with a particular row variable mention the same labels - however, we do not need to always see these, and this introduces noise in the types.
+
+There is also the **Implicit Shared Effect Variable** which gets the special status. It behaves like any shared effect variable, but can be kept hidden. The last (rightmost arrow or type alias, sometimes not exclusively, see `final_arrow` below) effect variable in a type will be assumed to be this **ISEV**.
+
+## Sugar options
+
+Different options affect the Roundtrip[^1] printer output **[O]**, the input (parser or desugaring) **[I]**, or both **[IO]**.
 
 - **[O] `presence_omit`** [shortcut `pres`] - hide presence-polymorphic operations in open effect rows
 
@@ -45,10 +51,10 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
       handle(f()) { case E(resume) -> resume(()) }
     }
   }
-  ⇝
+  ↦
   handleE : (() {E:() {}-> ()|e}~> ()) -> () { |e}~> ()
                                              ^^^^^
-  ⇝ (this is on an arrow, so it reduces further to)
+  ↦ (this is on an arrow, so it reduces further to)
   handleE : (() {E:() {}-> ()|_}~> ()) -> () ~> ()
                                              ^^
   ```
@@ -64,7 +70,7 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
   sig ord : Order(a, { |_})
                      ^^^^^
   fun ord(x, y) { if (x == y) Equal else if (x < y) Lower else Greater }
-  ⇝
+  ↦
   ord : Order(a)
              ^^^
   ```
@@ -79,14 +85,14 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
   sig map : ((a) ~e~> b, [a]) ~e~> [b]
                  ^^^^         ^^^^
   fun map(f, lst) { switch(lst) { case [] -> [] case (x::xs) -> f(x) :: map(f, xs) }}
-  ⇝
+  ↦
   map : ((a) ~> b, [a]) ~> [b]
              ^^         ^^
 
   sig map' : ((a) ~e~> b) -> ([a]) ~e~> [b]
                   ^^^^             ^^^^
   fun map'(f)(lst) { switch(lst) { case [] -> [] case (x::xs) -> f(x) :: map'(f)(xs) }}
-  ⇝
+  ↦
   map' : ((a) ~> b) -_-> ([a]) ~> [b]
               ^^    ^^^^         ^^
                     ||||
@@ -95,7 +101,7 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
                      `arrows_curried_hide_fresh` may take effect,
                      however, in general, fresh vars will appear)
 
-  ⇝ (with `arrows_show_implicit_effect_variable`)
+  ↦ (with `arrows_show_implicit_effect_variable`)
   map : ((a) ~b~> c, [a]) ~b~> [c]
              ^^^^         ^^^^
   map' : ((a) ~b~> c) -> ([a]) ~b~> [c]
@@ -110,7 +116,7 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
   # without `arrows_curried_hide_fresh`:
   map' : ((a) ~> b) -_-> ([a]) ~> [b]
                     ^^^^
-  ⇝ (action of `arrows_curried_hide_fresh`)
+  ↦ (action of `arrows_curried_hide_fresh`)
   map' : ((a) ~> b) -> ([a]) ~> [b]
                     ^^
   ```
@@ -121,22 +127,22 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
 
   ```links
   sig f : (a) -> (b) -> (c) -> d
-  ⇝
+  ↦
   sig f : (a) -e-> (b) -e-> (c) -e-> d
   ```
 
 - **[O] `contract_operation_arrows`** [shortcut `contract`] - contracts operation arrows in effect rows in the following cases:
 
   ```links
-  E:(a) {}-> b    ⇝ E:(a) -> b
+  E:(a) {}-> b    ↦ E:(a) -> b
         ^^^^              ^^
-  E:() {}-> a     ⇝ E:a
+  E:() {}-> a     ↦ E:a
     ^^                ^
 
 
   sig f : () {E:() {}-> a}-> a
   fun f() { do E };
-  ⇝
+  ↦
   f : () {E:a}-> a
   ```
 
@@ -159,7 +165,7 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
   g : () {E:() {}-> a|_}-> a
                ^^    ^^^
 
-  ⇝ (applying `open_default`)
+  ↦ (applying `open_default`)
   f : () {E:() { | .}-> a| .}-> a
                  ^^^^    ^^^^
   g : () {E:() { | .}-> a}-> a
@@ -168,7 +174,7 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
   # this works well together with arrow contractions
   # (see the options above)
 
-  ⇝ (applying both `open_default` and `contract_operation_arrows`)
+  ↦ (applying both `open_default` and `contract_operation_arrows`)
   f : () {E:() -> a| .}-> a
                    ^^^^
   g : () {E:() -> a}-> a
@@ -178,7 +184,7 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
 
   Where a last arrow is followed by a type alias containing an effect variable as its range, and the arrow has an implicit effect variable, the two may unify = share the effect variable.
 
-  Consider the (minimal) example below: (*for a more elaborate/realistic example, see* [1])
+  Consider the (minimal) example below:
 
   ```links
   typename S(a) = (v:a, ord:(a,a) ~> Bool);
@@ -220,7 +226,7 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
   ```
   where again `e` and `f` are different, except here this is intended.
 
-  To this end, in this PR, the effect desugaring pass introduces a fresh **flexible** effect variable on the last arrow (if its range is an alias that can have a shared effect), and the type inference will correctly unify/not unify it with the effect variable on alias. [2]
+  To this end, the effect desugaring pass introduces a fresh **flexible** effect variable on the last arrow (if its range is an alias that can have a shared effect), and the type inference will correctly unify/not unify it with the effect variable on alias.
 
   To illustrate, a signature like `upd_s` above transforms as follows:
 
@@ -243,3 +249,6 @@ Different options affect the Roundtrip printer output **[O]**, the input (parser
 
   This way, the two possibilities (exemplified by `S`, where the effect needs to be shared on the arrows transforming it; and `Comp`, where this is not the case) are transformed by desugaring and type inference to the intended types.
 
+---
+
+[^1]: The old printer also did some sugaring, mostly hiding the implicit shared effect variable. This is not described here, because I (Samo) know little about the details, and it is only affected by `effect_sugar`, not `effect_sugar_policy`.
