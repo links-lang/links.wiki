@@ -20,7 +20,7 @@ The function `distinct` is similar, except that its input is a table handle (con
 
 ## Lateral query inputs ##
 
-Unlike homogeneous multiset queries, queries mixing sets and multisets can be defined using 'lateral' dependencies between inputs that cannot be simplified away using standard techniques (see...). The mixing normaliser will generate SQL queries using the keyword `LATERAL` when this is needed in order for a query to be legal SQL. For example the query
+Unlike homogeneous multiset queries, queries mixing sets and multisets can be defined using 'lateral' dependencies between inputs that cannot be simplified away using standard techniques (see [1]). The mixing normaliser will generate SQL queries using the keyword `lateral` when this is needed in order for a query to be legal SQL. For example the query
 
     query mixing {
         for (x <-- factorials)
@@ -42,17 +42,19 @@ after normalisation, yields the following SQL:
 
 ## Limitations ##
 
-Presently, the mixing normaliser provides no support for ranges:
+* In order for a query to be translatable to SQL, `dedup` should only be used on expressions whose type is a flat list (e.g. lists of base types, or lists of tuples of base types, but not lists of lists of base types or lists of functions). If `dedup` is applied to other types, the evaluation will fail even if the type of the whole query is a flat list ([1] and [3] provide some insight on this limitation).
+
+* Presently, the mixing normaliser provides no support for ranges:
 
     links> query [2,1] mixing { for (f <-- factorials) [f] };
     ***: Error: Links_core.EvalMixingQuery.EvalMixingUnimplemented("Range is not (yet) supported by the new mixing normaliser")
 
-The mixing normaliser is also unable to deal with nested queries: `query nested` will always use the standard normaliser, even when `mixing_norm=on` is specified in the configuration file.
+* The mixing normaliser is also unable to deal with nested queries: `query nested` will always use the standard normaliser, even when `mixing_norm=on` is specified in the configuration file.
 
 ## References ##
 
-* [Wilmer Ricciotti, James Cheney: Mixing set and bag semantics. (2019)](https://arxiv.org/abs/1905.02069)
+1. [Wilmer Ricciotti, James Cheney: Mixing set and bag semantics. (2019)](https://arxiv.org/abs/1905.02069)
 
-* [Wilmer Ricciotti, James Cheney: Strongly Normalizing Higher-Order Relational Queries. (2020)](https://arxiv.org/abs/2011.13451)
+2. [Wilmer Ricciotti, James Cheney: Strongly Normalizing Higher-Order Relational Queries. (2020)](https://arxiv.org/abs/2011.13451)
 
-* [Wilmer Ricciotti, James Cheney: Query Lifting: Language-integrated query for heterogeneous nested collections. (2020)](https://arxiv.org/abs/2101.04102)
+3. [Wilmer Ricciotti, James Cheney: Query Lifting: Language-integrated query for heterogeneous nested collections. (2020)](https://arxiv.org/abs/2101.04102)
