@@ -185,7 +185,7 @@ Different options affect the Roundtrip [1] printer output **[O]**, the input (pa
 
   Where a last arrow is followed by a type alias containing an effect variable as its range, and the arrow has an implicit effect variable, the two may unify = share the effect variable.
 
-  Consider the (minimal) example below:
+  Consider the (minimal) example below: *(for longer/more realistic example see [2])*
 
   ```links
   typename S(a) = (v:a, ord:(a,a) ~> Bool);
@@ -258,6 +258,71 @@ The desugaring pass also *propagates* operation labels: this means that it will 
 
 This is a form of kind inference and unification that happens during the desugaring pass.
 
+An example:
+
+```links
+sig handleL : (() {L:()|_}~> ()) -> (() ~> ())
+fun handleL(f) {
+  fun () {
+    handle(f()) { case L(resume) -> resume(()) }
+  }
+}
+# handleL = fun : (HasL ({ |a})) -> () {L{_}|a}~> ()
+```
+
+
+Note that this is compatible with type aliases containing operation labels within: these labels will also be propagated across the type. Example:
+
+```links
+typename HasL = () {L:()|_}~> ();
+# HasL = a::Eff.() {L:() {}-> ()|a::Eff}~> ()
+
+sig handleL : (HasL) -> (() ~> ())
+fun handleL(f) {
+  fun () {
+    handle(f()) { case L(resume) -> resume(()) }
+  }
+}
+# handleL = fun : (HasL ({ |a})) -> () {L{_}|a}~> ()
+```
+
 ---
 
-[1]: The old printer also did some sugaring, mostly hiding the implicit shared effect variable. This is not described here, because I (Samo) know little about the details, and it is only affected by `effect_sugar`, not `effect_sugar_policy`.
+# Footnotes
+
+**[1]**: The old printer also did some sugaring, mostly hiding the implicit shared effect variable. This is not described here, because I (Samo) know little about the details, and it is only affected by `effect_sugar`, not `effect_sugar_policy`.
+
+**[2]**: This is an excerpt from a program that uses `Map`s based on trees. The keys are allowed to be arbitrary types, and hence we need to provide an ordering function.
+  ```links
+  typename Ord = [| Lower | Greater | Equal |];
+  typename Order(a) = (a, a) ~> Ord;
+  # Order(a, e::Eff) = (a, a) ~e~> Ord;
+
+  typename Tree(a, b) = mu t. [| Node:(left:t, key:a, value:b, right:t) | Leaf |];
+  typename Map(a, b) = (ord:Order(a), tree:Tree(a,b));
+  # Map(a, b, e::Eff) = (ord:Order(a, { |e}), tree:Tree(a,b));
+
+  [...]
+
+  sig upd_map : (a, b, Map(a,b)) ~> Map(a,b)
+  # sig upd_map : (a, b, Map(a,b,{ |e})) ~e~> Map(a,b,{ |e})
+  #                                 ^-----^--------------^
+  fun upd_map(key, value, mp) {
+    var (ord=ord, tree=tree) = mp;
+    (mp with tree = upd_tree(ord, key, value, tree))
+  }
+  ```
+
+  The intended (and inferred) type of `upd_map` is:
+  ```links
+  upd_map : (a, b, Map(a,b,{ |e})) ~e~> Map(a,b,{ |e})
+                              ^-----^--------------^
+  ```
+  where the effect variable `e` is shared across both the aliases and the arrow - this is because here, to transform a `Map`, we need to use the helper it carries around.
+
+  The type that resulted from desugaring (before this PR) was however:
+  ```links
+  upd_map : (a, b, Map(a,b,{ |e})) ~f~> Map(a,b,{ |e})
+                              ^--------------------^
+  ```
+  where `e` ≠ `f`.
