@@ -46,8 +46,8 @@ after normalisation, yields the following SQL:
 
 * Presently, the mixing normaliser provides no support for ranges:
 
-    links> query [2,1] mixing { for (f <-- factorials) [f] };
-    ***: Error: Links_core.EvalMixingQuery.EvalMixingUnimplemented("Range is not (yet) supported by the new mixing normaliser")
+      links> query [2,1] mixing { for (f <-- factorials) [f] };
+      ***: Error: Links_core.EvalMixingQuery.EvalMixingUnimplemented("Range is not (yet) supported by the new mixing normaliser")
 
 * The mixing normaliser is also unable to deal with nested queries: `query nested` will always use the standard normaliser, even when `mixing_norm=on` is specified in the configuration file.
 
