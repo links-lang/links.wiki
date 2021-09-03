@@ -43,9 +43,10 @@ The bundling and publishing of packages targeted for release are automated. If y
   + Check that the commit on your fork of `opam-repository` includes the four packages (e.g. inspect the commit via the GitHub interface).
   + Open a pull request against `ocaml/opam-repository`. 
 4. Wait for your pull request to get merged.
-5. Bump version number in `basicsettings.ml` (REPL header)
-6. Bump the advertised version number on the website (https://github.com/links-lang/links-lang.github.io)
-7. Celebrate!
+5. Announce the new release on links-users and links-dev.
+6. Bump version number in `basicsettings.ml` (REPL header)
+7. Bump the advertised version number on the website (https://github.com/links-lang/links-lang.github.io)
+8. Celebrate!
 
 # Troubleshooting
 
