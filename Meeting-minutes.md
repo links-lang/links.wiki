@@ -1,3 +1,26 @@
+# 2021-10-25, version 0.9.4
+
+* Links hackathon (Frank&Daniel)
+  - Frank has implemented F system-style type abstractions (PR #1061)
+  - Daniel has been working on hygienic names.
+* Flaky headless CI (Daniel)
+  - Transient failures due to incompatibility between Selenium web
+    drivers and web browser versions
+  - Temporary solution: disable Firefox step (until someone dedicates
+    time to iron out the issues). Open issue on links-lang/links.
+
+* Misc
+  - Temporal database queries: it's coming together. Still needs more
+    polishing before it's in a mergeable state. The type checking
+    needs to be refactored, the IR and related stuff is done.
+  - Gather.town clone / WebRTC support in Links: Both UG students have
+    managed to get Links up and running with WebRTC via the alien
+    interface. Possibly want to make one version using the MVU
+    library. The MVPs will have two different APIs, which we'll
+    reconcile later (maybe).
+  - Dump compilation artifacts to disk: IR, AST, JS code, HTML, Value.t, Queries, compilation units?
+    + Concrete wish: "Static" webpage generation from Links
+
 # 2021-09-27, version 0.9.4
 
 * 0.9.4 release
