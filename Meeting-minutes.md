@@ -1,3 +1,15 @@
+# 2021-11-29, version 0.9.4
+
+* Preparation of next release
+  + Release condition: Temporal database stuff. It is not quite ready yet.
+  + PR #1061 needs to implement a value restriction check before merge.
+  + Issue #1067 is prioritised for release 0.9.5
+  + Version number? Increment revision number for hotfixes, and increment minor for significant changes / features added.
+* Misc
+  + UG students wishlist: Ability to detect dropped connections
+    - We can possibly add a facility to the prelude which uses session types under the hood to propagate failures.
+  + SSL/secure connections: set up an apache proxy server with lets encrypt
+
 # 2021-10-25, version 0.9.4
 
 * Links hackathon (Frank&Daniel)
