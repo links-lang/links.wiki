@@ -1,3 +1,34 @@
+# 2022-01-31, version 0.9.5
+
+* 0.9.5 release
+  + Pull-requesters: remember to modify CHANGES.md accordingly!!
+* Temporal database stuff (simonj)
+  + In essence a simple thing, but touches most of the code base (new keywords, parsing, typechecking, ir nodes, evaluation rules)
+  + How many database flags do we have (`mixing_norm`, more?)?
+    - Many of our database features are controlled via code annotations, e.g. `query [nested] { ... }`.
+    - We need a flag for toggling temporality.
+    - Potential problem with temporal joins in nested queries.
+    - Emit warnings for potential problematic interactions between temporality and shredding.
+  + We have interested users(/use-cases?).
+* Communicating over secure connections (https/wss) (sam)
+  + We need a way to configure Links to admit secure and non-secure connections.
+  + Flag to instruct Links to _only_ operate over secure connections?
+* Next release: When? What version number?
+  + ASAP after merge of temporal database stuff.
+* Misc
+  + It'd be useful to be able to detect when a user closes their web
+    browser / tab. We can sort of do this with session exceptions,
+    however, it is somewhat troublesome as it changes the type
+    signatures of all communication-primitives.
+  + MVU has its own HTML data type for building components. It lacks
+    support for manipulating the DOM, e.g. attaching a video.
+  + (Alien) abstract types.
+  + Document the previously used release names.
+    - 0.6: Gorgie
+    - 0.7: Dalry
+    - 0.8: Merchiston
+    - 0.9: Burghmuirhead
+
 # 2021-11-29, version 0.9.4
 
 * Preparation of next release
