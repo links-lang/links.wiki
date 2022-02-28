@@ -1,3 +1,15 @@
+# 2022-02-28, version 0.9.5
+
+* Preparing 0.9.6 (or 0.10.0?) release
+  - Sticking with 0.9.6 for this release.
+* Updates to CHANGES.md [sent to links-dev@inf.ed.ac.uk] (wilmer)
+  - Moving forward we will add an "Unreleased" section to `CHANGES.md`,
+    where we can record changes that have not yet been bundled into a
+    release.
+* JavaScript runtime changes (dhil)
+  - A thorough Spring cleaning of the JavaScript/client side stuff.
+* Misc
+
 # 2022-01-31, version 0.9.5
 
 * 0.9.5 release
