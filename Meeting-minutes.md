@@ -1,3 +1,28 @@
+# 2022-03-28, version 0.9.6
+
+* 0.9.6 released (dhil)
+* JavaScript runtime changes (dhil)
+  + More changes to come.
+* DPMT.links (sam)
+  + Degree Project Management Tool (DPMT), the current revision is
+    implemented by Tom Spink.
+  + There is room for improvement. Ohad suggested to re-implement DPMT
+    in Links.
+  + In its essence: a database with a frontend.
+  + Potential Links related issues: security and stability.
+    - Integration with DICE authentication.
+    - Serialised continuations should be encrypted (maybe we don't
+      need serialised continuations at all?).
+    - An option to disable RPC features of Links?
+  + Deadline? Ask Sid.
+* Links compiler infrastructure (dhil)
+* Misc
+  + Option or Maybe? We go with Maybes.
+  + Anybody got a figure for Links that lists/connects its various
+    features? Yes, Simon does.
+    - More generally, we should create/collect materials for
+      presenting Links to various audiences.
+
 # 2022-02-28, version 0.9.5
 
 * Preparing 0.9.6 (or 0.10.0?) release
