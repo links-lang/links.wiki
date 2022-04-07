@@ -25,9 +25,9 @@ Experience with GtoPdb suggests that using `query nested` can result in good per
 
 ## Limitations / Future Work ##
 
-Shredding is currently only known to be supported by **PostgreSQL** and more recent versions of SQLite3.  It should work with other databases (such as MySQL 8) that support SQL:1999 but this hasn't been tested because the OCaml driver we use for MySQL does not yet support MySQL 8.  Trying to use shredding with a database not supporting SQL:1999 features such as `ROW_NUMBER` will result in undefined behavior (probably just a runtime exception).  It would be good to catch this statically or, failing that, make sure that the runtime exception is not too mysterious.
+Shredding is currently only known to be supported by **PostgreSQL** and more recent versions of SQLite3 and MySQL.  It should work with other databases that support SQL:1999 but we haven't tested support with them.  Trying to use shredding with a database not supporting SQL:1999 features such as `ROW_NUMBER` will result in undefined behavior (probably just a runtime exception).  It would be good to catch this statically or, failing that, make sure that the runtime exception is not too mysterious.
 
-Links supports some simple forms of aggregation (e.g. SQL's `count`, written in Links as `length`), limiting (e.g. SQL's `limit N`) and sorting (e.g. `order by`).  The interactions between nested query results and these features are not well understood, so for queries that rely on these features, shredding may not be used.  This is a possible area for future work.
+Links supports some simple forms of aggregation (e.g. SQL's `count`, written in Links as `length`), limiting (e.g. SQL's `limit N`) and sorting (e.g. `order by`).  The interactions between nested query results and these features are not well understood, so for queries that rely on these features, shredding may not work.
 
 Currently Links supports two query **policies**, namely `nested` (described above) and `flat` (the classic behavior, which supports only flat query results and also supports some features such as count, ordering and limit that are not supported by `query nested`.  Other policies may be added e.g. to support experimental features or prototype improvements to query support.
 
