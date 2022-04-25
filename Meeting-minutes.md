@@ -1,3 +1,23 @@
+# 2022-04-25, version 0.9.6
+
+* 0.9.7 release? (dhil)
+  - Nobody objects to a new release.
+  - Prepare a new release asap (dhil)
+* Make default paths more uniform (jamescheney)
+  - Default to source tree paths when compiled from source
+  - Default to OPAM paths when installed via OPAM
+  - Axe the environment variable `LINKS_LIB`
+  - Version check JSLIB
+* Client/server annotations (jamescheney)
+  - See #219, #1133, #1134
+* Relatively major things (sam)
+  - We will build a Wasm backend for Links
+  - Intern starting this Monday to work on front-end stuff related to
+    effect handlers.
+* Misc
+  - We have a VM that runs in the Google Cloud.
+    links-lang.app for apps running on that VM instance.
+
 # 2022-03-28, version 0.9.6
 
 * 0.9.6 released (dhil)
