@@ -1,3 +1,23 @@
+# 2022-06-27, version 0.9.6
+
+* Introductions
+* 0.9.7 release (dhil)
+  + Waiting on #1132. Yi is working on a fix for #1132.
+* Effect aliases (robin)
+  + Implemented aliases for effect rows
+  + Implemented fresh operation labels
+* Links benchmarks suite (Yi)
+  + Implemented new benchmarks
+  + Extended the option -Xcustom-js-runtime to be a multi option
+* Misc
+  + Simon got two MSc students working on Links related stuff.
+    - One student is looking at supervisor hierarchies.
+    - The other one is doing examples for relational lenses.
+  + SPLS is on Friday: still space for lightnings talks
+  + Lens refactor
+    - Inline typechecking stuff into typeSugar
+    - Integrate the query normalisation stuff
+
 # 2022-04-25, version 0.9.6
 
 * 0.9.7 release? (dhil)
