@@ -1,3 +1,31 @@
+# 2022-08-01, version 0.9.7
+
+* Release of 0.9.7 (dhil)
+* Temporal database update (simonjf)
+  + The latest release contains the first iteration of the temporal
+    database support; long-term we want to do something more general:
+    database annotations; compositional theory of annotations.
+  + Working on a paper detailing the design.
+  + Questions about how temporality interacts with effects.
+* Version 1.0 (dhil)
+  + Toggle effect handlers by default.
+  + Make session failure a transparent effect.
+  + Mechanism for detecting client disconnect without session types.
+* Pull requests
+  + #1158 polymorphic operations: needs a little tweaking before merge.
+  + #1148 fresh label: also needs a little tweaking.
+  + #1151 new syntax for handlers: ready for merge.
+* Misc
+  + Move away from Google Meet
+    - Google Meet will soon start cutting meeting short at the
+      60-minute mark.
+    - Suggestion: use Zoom instead.
+  + Hybrid meetings
+    - Book room in Forum with TV setup.
+    - Next meeting: September 26, 2022
+  + Put 2022 interns on https://links-lang.org
+  + Start work on a (WebAssembly) compiler for Links.
+
 # 2022-06-27, version 0.9.6
 
 * Introductions
