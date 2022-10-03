@@ -2,21 +2,21 @@
 
 * Introductions
 * Open PRs
- - Plan to merge #1148 first. The scoping mechanism needs to be patched -- possibly do this retrospectively.
- - Merge #1151 and #1158 in any order.
- - #1135 still very experimental. The generated queries are slow.
+  - Plan to merge #1148 first. The scoping mechanism needs to be patched -- possibly do this retrospectively.
+  - Merge #1151 and #1158 in any order.
+  - #1135 still very experimental. The generated queries are slow.
 * Next release prioritisation
- - Merge PRs
- - Split JS runtime
+  - Merge PRs
+  - Split JS runtime
 * Skye case studies
- - Make code available from the case studies
- - proposal: create a repo under links-lang per case study
-   + alternatively: one monorepo for all case studies
-   + James needs to be involved in the decision.
+  - Make code available from the case studies
+  - proposal: create a repo under links-lang per case study
+     + alternatively: one monorepo for all case studies
+     + James needs to be involved in the decision.
 * Misc
-  - Live demos: we have a Google VM instance running on links-lang.app.
-    + Con: The Google credits expire after one year, so we need to keep reapplying for credits.
-    + Some labour/maintenance is required to keep this server/instance running, also students (well staff too, really) pose a certain "risk" as they may accidentally bring down the server/instance.
+   - Live demos: we have a Google VM instance running on links-lang.app.
+     + Con: The Google credits expire after one year, so we need to keep reapplying for credits.
+     + Some labour/maintenance is required to keep this server/instance running, also students (well staff too, really) pose a certain "risk" as they may accidentally bring down the server/instance.
 
 # 2022-08-01, version 0.9.7
 
