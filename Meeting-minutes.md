@@ -1,3 +1,21 @@
+# 2022-11-14, version 0.9.7
+
+* Round of introductions (again!, yaaay)
+* Open PRs
+  + Three PRs related to effect handlers, particularly, the type
+  system. Need some help reviewing and tidying up the patches. It
+  would be good to get some of the new PhD students to help out.
+  + No real update regarding #1135.
+* Misc
+  + React in Links
+   - Steven Chang has been working on an "embedding of React in
+     Links". Some issues have been identified: Links
+     webserver/appserver does not understand JavaScript modules
+     (i.e. *.mjs files), persistent effect handlers on the client
+     (e.g. effect handlers in event handlers).
+  + New Grand Coordinator
+  + Sam has funding for two RAs working for 18 months on EHOP.
+
 # 2022-10-03, version 0.9.7
 
 * Introductions
