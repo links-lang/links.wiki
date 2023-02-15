@@ -1,3 +1,35 @@
+# 2023-01-30, version 0.9.7
+
+* Switch to OCaml 5 (PR #1165)
+  + Agreement that this is a good thing
+  + CI was running ancient OCaml 4.08, updated to 4.14.01 now
+  + Suggestion to update CI to compile and run tests with OCaml 5.0 _and _ 4.14.1 for the time being
+  
+* Hide session fail effect (PR #1167)
+  + Sam briefly discussed the idea: 
+    - Given the pervasineness of the `SessionFail` effect once ession exceptions when are enabled, add option to make `SessionFail` subsumed by `wild`
+    - Another motivation: Whether or not session exceptions are enabled affects whether `SessionFail` appears in effects of certain functions, making it difficult to give them (and their users) sufficiently general types to work in both situations.
+  + Sam suggests some additional offline discussion about taking some of these ideas further
+
+* Fixes for linear variables in handlers (PR #1162)
+  + Wenhao pointed out that this PR is not intended to solve the long-standing issue #544, but the related, but different issue #1161
+  + The PR is generally ready, but needs some finishing touches
+
+* Generative labels (PR #1148, now replaced by new PR #1169)
+  + PR needs reviewing
+  + General discussion about the problems caused by earlier work on splitting frontend desugaring into smaller steps, in particular separating handling of effect sugar and type variables.
+    - These two concerns can't actually be separated, as they are mutually dependent, at least in the case of recursive rows
+    - Frank will create issue to track the broader problem and to discuss solutions (such as turning both desugaring steps back into one)
+
+* Grouping and aggregation (WIP PR #1135)
+  + No update here. This requires some theoretical work in order to solve an inefficiency problem
+
+* Next Links release
+  + No date decided, no pressing need
+
+* Need Links meeting
+  + 27 March 2023
+
 # 2022-11-14, version 0.9.7
 
 * Round of introductions (again!, yaaay)
