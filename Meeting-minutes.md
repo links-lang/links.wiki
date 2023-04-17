@@ -1,3 +1,18 @@
+# 2023-03-27, version 0.9.7
+
+* PR #1170: Refactoring of lens tests and benchmarking
+  + Frank will review the PR
+* PR #1169: Generative labels 
+  + needs some coordination regarding addressing open issues
+* PR #1135: Grouping and aggregation
+  + Wilmer made some progress on this
+  + One problem: Requires way to express that two rows share same labels, but different types associated with present labels, not expressible in current system
+  + Will sidestep typing issue with hack for the time being
+* Project ideas for interns
+  + Porting `Process` module to use OCaml 5 concurrency features
+  + Continuing some of Sam's UG projects (Gather Town, concurrency APIs in Links, ...)
+
+
 # 2023-01-30, version 0.9.7
 
 * Switch to OCaml 5 (PR #1165)
