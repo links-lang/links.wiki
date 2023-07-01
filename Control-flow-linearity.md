@@ -37,7 +37,7 @@ before `xlin`) would cause type errors.
 
 ## Examples
 
-1. We can mix linear and unlimited operations in unlimited a scope.
+1. We can mix linear and unlimited operations in a unlimited scope.
    The anonymous effect variable `_` has kind `Any` by default which
    can be unified with any operations.
 
@@ -46,7 +46,7 @@ before `xlin`) would cause type errors.
     fun : () {L:() =@ a,U:() => ()|_}-> a
     ```
 
-2. We can only invoke linear operations in linear a scope. Linear
+2. We can only invoke linear operations in a linear scope. Linear
    scopes enable the usage of the linear channel `ch`. Now the effect
    variable `_` has kind `Lin` explicitly, which can only be unified
    with linear operations of signatures `=@`.
@@ -102,4 +102,8 @@ fun : (a::Any) {L:() =@ ()|_::Lin}-> a::Any
 
 ## Compatibility
 
-* Not entirely compatible with polymorphic operations.
+* Compatible with all previous handler tests (except part of
+  polymorphic operations and effect sugar).
+* Not entirely compatible with FreezeML.
+* Entirely not compatible with SessionFail.
+* Some printing behaviors are a little inconsistent with previous tests.
