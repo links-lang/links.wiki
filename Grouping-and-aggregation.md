@@ -64,7 +64,7 @@ aggBy;
 fun : ([(a, [b])], ([b]) -c-> d) -c-> [(a, d)]
 ```
 
-`aggBy(m, f)` takes a finite map `m` and an aggregation criterion `f`: its purpose is to apply the aggregation to the input map on a key by key basis
+`aggBy(m, f)` takes a finite map `m` and an aggregation criterion `f`: its purpose is to apply the aggregation to the input map on a key by key basis.
 The implementation here is admittedly hacky: we can only support `f` when it is **textually** in the form:
 ```
 fun (t) { (outlabel1 = agg1(for (x <- t) [x.inlabel1]), ..., outlabeln = aggn(for (x <- t) [x.inlabeln])) }
