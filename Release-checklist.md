@@ -8,7 +8,7 @@ NOTE: Since the move to Dune, the release checklist has changed. New one below!
 * Fork and clone https://github.com/ocaml/opam-repository.
 
 # Things to note
-At the time of writing our repository contains five packages: `links`, `links-mysql``links-sqlite3`, and `links-postgresql`. The other four packages must be released simultaneously.
+At the time of writing our repository contains five packages: `links`, `links-mysql` `links-sqlite3`, and `links-postgresql`. The other four packages must be released simultaneously.
 
 # Release Pipeline
 
