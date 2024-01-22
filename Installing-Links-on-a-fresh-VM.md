@@ -1,12 +1,12 @@
 # Installing Links on a fresh VM using VirtualBox / Vagrant
-## 0.7.3 (prior to OPAM 2.x)
+## 0.9.8
 
-**Note** the following instructions assume OPAM version `1.2.2` or less. They will not work with the latest OPAM `2.x` versions.
+**Note** the following instructions assume OPAM version `2.1.0` or greater. They will not work with the older OPAM `1.x` versions.
 
-The following instructions explain how to install Links in a freshly installed Ubuntu 16.04 machine.  You can use [VirtualBox](https://www.virtualbox.org/) manually or use [Vagrant](http://www.vagrantup.com/) to automate most of the steps.  If you use Vagrant, you can use the `Vagrantfile` and `setup.sh` files below: placing them in a new directory and typing "vagrant up" should perform the first three steps automatically.  If this doesn't work, though, following the steps manually may help you to understand why.
+The following instructions explain how to install Links in a freshly installed Ubuntu 20.04 machine.  You can use [VirtualBox](https://www.virtualbox.org/) manually or use [Vagrant](http://www.vagrantup.com/) to automate most of the steps.  If you use Vagrant, you can use the `Vagrantfile` and `setup.sh` files below: placing them in a new directory and typing "vagrant up" should perform the first three steps automatically.  If this doesn't work, though, following the steps manually may help you to understand why.
 
 
-1.  Set up a fresh Ubuntu/xenial32 or xenial64 (as appropriate) virtual machine.  One can do this manually using VirtualBox by downloading the appropriate disk images and installing, or more automatically using Vagrant and the Ubuntu standard vm images.
+1.  Set up a fresh Ubuntu/focal64 (as appropriate) virtual machine.  One can do this manually using VirtualBox by downloading the appropriate disk images and installing, or more automatically using Vagrant and the Ubuntu standard vm images.
 
 2.  Set up IP forwarding for the VM from an appropriate host port (such as 8081) to Links's default port 8080 within the guest VM.  Again, one can do this manually using VirtualBox or by adding an appropriate line of configuration to the Vagrantfile.
 
@@ -14,15 +14,15 @@ The following instructions explain how to install Links in a freshly installed U
     ```
     $ sudo apt install -y m4 postgresql libpq-dev opam
     $ opam init -a
-    $ opam switch 4.06.0
-    $ eval `opam config env`
+    $ opam switch create 5.1.1
+    $ eval $(opam env)
     $ opam install -y postgresql links links-postgresql
     ```
 Again, if using Vagrant then one can automate this by placing the commands in a script "setup.sh" and configuring the Vagrantfile.  (This will take several minutes.)
 
 4.  To test that Links is working correctly, do the following (starting from home directory):
     ```
-    cd .opam/4.06.0/share/links
+    cd .opam/5.1.1/share/links
     linx -m --path=examples:examples/games examples/webserver/examples-nodb.links
     ```
 The second command should not return; it starts a Web server running on port 8080 of the VM, which should be mapped to port 8081 of your machine.  Stopping this process will kill the server.
@@ -39,7 +39,7 @@ The second command should not return; it starts a Web server running on port 808
 
 ```
 Vagrant.configure("2") do |config|
-  config.vm.box = "ubuntu/xenial64"
+  config.vm.box = "ubuntu/focal64"
 
   config.vm.network "forwarded_port", guest: 8080, host: 8081
 
@@ -52,7 +52,7 @@ end
 ```
 sudo apt install -y m4 postgresql libpq-dev opam
 opam init -a
-opam switch 4.06.0
-eval `opam config env`
+opam switch create 5.1.1
+eval $(opam env)
 opam install -y postgresql links links-postgresql
 ```
