@@ -23,15 +23,15 @@ Again, if using Vagrant then one can automate this by placing the commands in a 
 4.  To test that Links is working correctly, do the following (starting from home directory):
     ```
     cd .opam/5.1.1/share/links
-    linx -m --path=examples:examples/games examples/webserver/examples-nodb.links
+    linx --path=examples:examples/games examples/webserver/examples-nodb.links
     ```
 The second command should not return; it starts a Web server running on port 8080 of the VM, which should be mapped to port 8081 of your machine.  Stopping this process will kill the server.
 
 5. To test that the examples are working, visit url:
     ```
-    http://localhost:8081/examples/
+    http://localhost:8080
     ```
-(type this exactly; if you forget the trailing slash you will likely get "Nope", Links's terse HTTP 404 error message.)  This should result in a web page with links to a number of example programs, and to their source code.  However, only the examples that do not require the database will work; configuring the examples that do use the database requires more work.
+This should result in a web page with links to a number of example programs, and to their source code.  However, only the examples that do not require the database will work; configuring the examples that do use the database requires more work.
 
 
 
